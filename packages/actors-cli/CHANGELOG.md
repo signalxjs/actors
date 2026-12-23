@@ -1,6 +1,19 @@
 # Changelog
 
+> `#N` references in the `[0.1.0]` entries below are numbers from the
+> private tracker this repo was promoted from. They do not refer to issues
+> in this repository (some land on an unrelated public issue), so read those
+> entries by their text, not their links.
+
 ## [Unreleased]
+
+## [0.11.0] - 2026-09-23
+
+### Changed
+
+- **BREAKING — requires core 1.0** (#450): `@sigx/terminal` is `^0.13.0`,
+  the release built on core 1.0, in step with `@sigx/actors`. No API change
+  in this package.
 
 ## [0.10.0] - 2026-09-18
 

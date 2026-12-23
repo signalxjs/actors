@@ -1,6 +1,6 @@
 {
     "name": "@sigx/actors-surreal",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "description": "SurrealDB 3 providers for @sigx/actors — etag-CAS actor storage, host membership, the distributed actor directory and durable reminders",
     "type": "module",
     "main": "./dist/index.js",
@@ -37,16 +37,16 @@
     "devDependencies": {
         "@sigx/actors": "workspace:*",
         "@sigx/vite": "catalog:",
-        "@types/node": "^25.9.1",
-        "surrealdb": "^2.0.8",
-        "typescript": "^6.0.3",
-        "vite": "^8.0.3"
+        "@types/node": "^26.6.12",
+        "surrealdb": "^2.2.2",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
     },
     "publishConfig": {
         "access": "public"
     },
     "peerDependencies": {
-        "@sigx/actors": "^0.10.0",
+        "@sigx/actors": "^0.11.0",
         "surrealdb": "^2.0.8"
     }
 }

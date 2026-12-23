@@ -84,7 +84,7 @@ export interface ActorCallContext {
      */
     readonly oneWay?: true;
     /**
-     * The request-context bag (#246): a small, string-only key/value bag
+     * The request-context bag: a small, string-only key/value bag
      * stamped at the server edge (typically a guard calling `stampCallBag`),
      * read by methods via `ctx.bag`, inherited by `ctx.actor`/`ctx.publish`
      * hops, and carried host-to-host on the envelope (`bag`, additive within
@@ -444,7 +444,7 @@ export interface ActorStorageRecord {
  * slower.
  *
  * Every rule above is pinned by `storageConformance` in `@sigx/actors/testing`
- * (workspace-only) — run it against a new adapter before trusting it.
+ * — run it against a new adapter before trusting it.
  */
 export interface ActorStorage {
     load(type: string, key: string): Promise<ActorStorageRecord | null>;

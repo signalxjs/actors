@@ -1,6 +1,6 @@
 {
     "name": "@sigx/actors-monitor",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "description": "Renderer-free data layer for @sigx/actors dashboards — ops polling, rate derivation across resets, alerts and shard states",
     "type": "module",
     "main": "./dist/index.js",
@@ -55,12 +55,12 @@
         "@sigx/actors": "workspace:*",
         "@sigx/reactivity": "catalog:",
         "@sigx/vite": "catalog:",
-        "@types/node": "^25.9.1",
-        "typescript": "^6.0.3",
-        "vite": "^8.0.3"
+        "@types/node": "^26.6.12",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
     },
     "peerDependencies": {
-        "@sigx/actors": "^0.10.0",
+        "@sigx/actors": "^0.11.0",
         "@sigx/reactivity": "catalog:"
     },
     "peerDependenciesMeta": {

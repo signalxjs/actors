@@ -246,11 +246,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6.0.10
+      - uses: pnpm/action-setup@v6.1.1
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           # The benchmarks run erasable TS directly through `node` (native type
           # stripping), which needs >= 22.18.
@@ -334,14 +334,14 @@ jobs:
       # fetch-depth 0: the base side is materialized from this clone (a
       # worktree on the interleaved path, an in-place checkout on the queue
       # path), so both commits must be in it.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ inputs.head || github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
 
-      - uses: pnpm/action-setup@v6.0.10
+      - uses: pnpm/action-setup@v6.1.1
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: 'pnpm'

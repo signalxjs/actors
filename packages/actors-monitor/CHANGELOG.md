@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-09-23
+
+### Changed
+
+- **BREAKING — requires core 1.0** (#450): the `@sigx/reactivity` peer is
+  `^1.0.1`, in step with `@sigx/actors`. No API change in this package.
+
 ## [0.10.0] - 2026-09-18
 
 ### Added
@@ -74,7 +81,7 @@
   Two things moved that were previously private to the terminal screens, and
   both are judgements a second renderer must not re-make: `alertLines` (what
   is wrong, worst first) with `scopeOf` / `polledLabel` / `coverageNote` (what
-  a number is ABOUT — the #121 work), and `shardStates` (a reminder shard with
+  a number is ABOUT), and `shardStates` (a reminder shard with
   no claimant is an incident; one with two is merely a divergence). Alerts now
   carry a severity (`'danger' | 'warn'`) rather than a `@sigx/terminal` theme
   colour.

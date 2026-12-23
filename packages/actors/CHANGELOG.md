@@ -1,9 +1,25 @@
 # Changelog
 
+> `#N` references in the `[0.1.0]` entries below are numbers from the
+> private tracker this repo was promoted from. They do not refer to issues
+> in this repository (some land on an unrelated public issue), so read those
+> entries by their text, not their links.
+
 ## [Unreleased]
 
 ### Added
 
+- **`@sigx/actors/testing` is a published entry** (#491). The shared
+  conformance suites — `storageConformance`, `remindersConformance`,
+  `bootstrapConformance`, `socketTransportConformance` and `BOOTSTRAP_RACERS`,
+  plus their harness types and `ConformanceCase`/`ConformanceSkip` — now
+  import from npm, so a provider package outside this repo runs the same
+  cases the in-repo adapters do:
+  `import { storageConformance } from '@sigx/actors/testing'`. The cases are
+  framework-free descriptors with a `run()` that throws, so any test runner
+  drives them. Their shape is now public API.
+  `@sigx/actors/cluster/testing` (`transportConformance`) stays
+  workspace-only.
 - **`runWithHost(host, fn)` on `@sigx/actors/host`** (#456): runs `fn` with
   `host` as the AMBIENT host, so `actor()` / `publishTopic()` inside it —
   across awaits, timers and detached work — resolve through that host rather
@@ -20,6 +36,66 @@
 - The dev warning "a second host was started while one is already running"
   no longer fires for a host started inside a host scope — several hosts per
   process is the design there (one per Durable Object), not a mistake.
+
+### Fixed
+
+- **A watch on a method that writes no longer runs it forever** (#497). A
+  watch re-runs its method after every change to the actor's state, so
+  watching a method that writes (over `$live`, the socket, or
+  `host.dispatchWatch`) made each run trigger the next. One subscription
+  kept writing once per throttle window, 20 times a second at the default,
+  for as long as it stayed open, with no caller issuing those writes. Now,
+  when two consecutive watch runs both write, the watch fails with the new
+  `watch-mutation` error kind (a 400 to clients). A read that lazily
+  initialises state writes once and keeps working. Interleaved methods are
+  not checked: their runs overlap other turns, so a write can't be traced
+  to the watch.
+- **`useActorState(…, { live: true })` closes its subscription when its
+  component unmounts** (#494). The live overlay registered its `onUnmounted`
+  from inside `onMounted`, where the current instance is not the reading
+  component — none on the app's first mount, the parent on a later one — so
+  a component toggled in and out leaked one live subscription (and its
+  key-watching effect) per mount. The hook is now registered at setup level.
+
+## [0.11.0] - 2026-09-23
+
+### Changed
+
+- **BREAKING — requires core 1.0** (#450). Every `@sigx/*` core peer is now
+  `^1.0.1` (rfc-server-v5, signalxjs/core#692); the 0.15 line is no longer
+  supported. What the core side of the move means for an app is core's
+  [1.0 server-functions migration][core-1.0-serverfn]; for code written
+  against actors, the visible parts are:
+  - **Policies read `op.input`, not `op.args`** — core removed `args` from
+    `ServerPolicyOp`. An actor operation passes no input, so `op.input` is
+    `undefined` there; `op.resource` (`{ kind, type, key, method }`) is
+    unchanged and remains the way to decide per instance.
+  - **`op.fn.symbol` for an actor operation is still `Type#method`**, on
+    every transport. Core's "the symbol is the stable `<id>/<name>` key"
+    applies to serverFns; an actor call's identity is its own.
+  - A **serverFn beside actors** takes one object: `handler({ input, rq })`
+    (`examples/chat/src/chat.server.ts`).
+- **The wire wrappers carry core's `__sigx` descriptor.** Both endpoints —
+  the public actor mount and the HMAC-authenticated host-to-host mount —
+  answer core's `resolve(key)` with an object whose frozen `__sigx`
+  (`{ kind, invoke, anon, form, read? }`) replaces the `__sigxFn` /
+  `__sigxName` / `__sigxStream` / `__sigxGet` / `__sigxCacheControl` /
+  `__sigxAnon` stamps core no longer reads. The wire format is unchanged:
+  `POST {base}/{Type}/{method}` with `{"args": [key, ...args]}`, GET reads
+  on `reads:` methods, NDJSON streams, 404 for an unknown actor.
+
+[core-1.0-serverfn]: https://github.com/signalxjs/core/blob/main/docs/migrations/1.0-serverfn.md
+
+### Removed
+
+- **The registration-time warning for an actor that declares no
+  authorization in a process with no server app** (#450). Deciding whether
+  to fire it meant reading core's `__SIGX_SERVER_APP__` global directly,
+  which core's seam registry records as a violation, and core 1.0 has no
+  public "is an app configured?" accessor. Nothing about access changed:
+  such an actor is still DENIED (401, fail-closed), and core's prelude
+  still explains why — once per process, at the first deny, naming the
+  method.
 
 ## [0.10.0] - 2026-09-18
 
@@ -569,7 +645,7 @@
   **Behaviour change — `ctx.bag` is the empty bag inside every watch read,
   including its own edge stamp.** A method read through `$live`, the socket
   or an in-process watch never sees a bag, with one subscriber or many;
-  #246's `stampCallBag` still runs per subscription (authorization is per
+  `stampCallBag` still runs per subscription (authorization is per
   subscriber) but reaches unary calls only. A read that needs per-request
   context is not a shareable read — a plain method or a `streams:` entry is
   per caller by construction. Principal handling (#121, #138) is unchanged;

@@ -5,6 +5,25 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # ioredis 6 declares `class … extends String` at import, which halves
+      # string hashing for the whole process on Node 22 (#468).
+      - dependency-name: ioredis
+        update-types: ["version-update:semver-major"]
+      # undici 8 does not load on Node 20, and 20.19 is still the floor (#199).
+      - dependency-name: undici
+        update-types: ["version-update:semver-major"]
+      # Core packages move with a release rollout (`pnpm sync:core`, sibling
+      # pins by hand), not one bump at a time.
+      - dependency-name: sigx
+      - dependency-name: "@sigx/*"
+      # Replaced by `typescript` 7.
+      - dependency-name: "@typescript/native-preview"
+      # Vitest majors move in all sigx repos together.
+      - dependency-name: vitest
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@vitest/*"
+        update-types: ["version-update:semver-major"]
     groups:
       dev-dependencies:
         dependency-type: development
@@ -22,3 +41,6 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
