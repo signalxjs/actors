@@ -7,10 +7,16 @@
  * `app.host` is null — so `app.start()` must be awaited before delegating.
  * That is enough boilerplate, with enough ways to get it subtly wrong, to be
  * worth owning.
+ *
+ * Each request runs inside the Worker host's HOST SCOPE (#456): objects of
+ * the same script can share this isolate, each stamping the last-wins
+ * global, and an ambient `actor()` in a Worker route would otherwise run
+ * that object's actor locally, in the Worker's context.
  */
 import type { ActorStorage } from '@sigx/actors';
 import {
     defineActorApp,
+    runWithHost,
     type ActorApp,
     type ActorAppOptions,
     type Host
@@ -112,6 +118,9 @@ export function createWorkerHandler<Env = unknown>(
         readonly host: Host;
     }
     let started: Promise<Started> | null = null;
+    /** Set once booted; a request entering the scope before then reads the global. */
+    let host: Host | undefined;
+    const scope = (): Host | undefined => host;
 
     const build = async (env: Env): Promise<Started> => {
         const base: ActorAppOptions = { storage: unhostedStorage() };
@@ -187,7 +196,7 @@ export function createWorkerHandler<Env = unknown>(
             }
         }
         const handler = createFetchHandler(app, options.fetch);
-        const host = await app.start();
+        host = await app.start();
         return { handler, host };
     };
 
@@ -202,12 +211,11 @@ export function createWorkerHandler<Env = unknown>(
         }));
 
     return {
-        async fetch(request: Request, env: Env): Promise<Response> {
-            const { handler } = await ensure(env);
-            return handler(request);
+        fetch(request: Request, env: Env): Promise<Response> {
+            return runWithHost(scope, async () => (await ensure(env)).handler(request));
         },
         async boot(env: Env): Promise<Host> {
-            return (await ensure(env)).host;
+            return runWithHost(scope, async () => (await ensure(env)).host);
         }
     };
 }
