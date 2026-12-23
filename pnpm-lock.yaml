@@ -7,29 +7,29 @@ settings:
 catalogs:
   default:
     '@sigx/reactivity':
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
     '@sigx/runtime-core':
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
     '@sigx/runtime-dom':
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
     '@sigx/serialize':
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
     '@sigx/server':
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
     '@sigx/server-renderer':
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
     '@sigx/vite':
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
     sigx:
-      specifier: ^1.0.1
-      version: 1.0.1
+      specifier: ^1.1.0
+      version: 1.1.0
 
 importers:
 
@@ -117,26 +117,26 @@ importers:
         version: link:../../packages/actors-ws
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/serialize':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/server':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
       '@sigx/server-renderer':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
       sigx:
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       ws:
         specifier: ^8.23.4
         version: 8.23.4
     devDependencies:
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -151,20 +151,20 @@ importers:
         version: link:../../packages/actors
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/serialize':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/server':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
     devDependencies:
       '@sigx/actors-cli':
         specifier: workspace:*
         version: link:../../packages/actors-cli
       '@sigx/cli':
         specifier: ^0.12.0
-        version: 0.12.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+        version: 0.12.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -182,16 +182,16 @@ importers:
         version: link:../../packages/actors-monitor
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/runtime-core':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/reactivity@1.0.1)
+        version: 1.1.0(@sigx/reactivity@1.1.0)
       '@sigx/runtime-dom':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+        version: 1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
       sigx:
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
     devDependencies:
       typescript:
         specifier: ^7.1.2
@@ -241,28 +241,28 @@ importers:
     devDependencies:
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/runtime-core':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/reactivity@1.0.1)
+        version: 1.1.0(@sigx/reactivity@1.1.0)
       '@sigx/serialize':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/server':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
       '@sigx/server-renderer':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
       sigx:
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -280,7 +280,7 @@ importers:
         version: link:../actors-monitor
       '@sigx/terminal':
         specifier: ^0.13.0
-        version: 0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+        version: 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
     devDependencies:
       '@sigx/actors':
         specifier: workspace:*
@@ -290,10 +290,10 @@ importers:
         version: 0.13.0
       '@sigx/cli':
         specifier: ^0.12.0
-        version: 0.12.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+        version: 0.12.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -317,7 +317,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -339,16 +339,16 @@ importers:
         version: link:../actors
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/runtime-core':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/reactivity@1.0.1)
+        version: 1.1.0(@sigx/reactivity@1.1.0)
       '@sigx/runtime-dom':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+        version: 1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -366,7 +366,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -384,10 +384,10 @@ importers:
         version: link:../actors
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -414,7 +414,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -432,7 +432,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -456,7 +456,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -477,7 +477,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -495,7 +495,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -516,7 +516,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -534,7 +534,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -552,7 +552,7 @@ importers:
         version: link:../actors
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -588,13 +588,13 @@ importers:
         version: link:../../packages/actors-ws
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/serialize':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/server':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
       ioredis:
         specifier: ^5.11.1
         version: 5.11.1
@@ -610,7 +610,7 @@ importers:
         version: link:../../packages/actors-cli
       '@sigx/cli':
         specifier: ^0.12.0
-        version: 0.12.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+        version: 0.12.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -625,29 +625,29 @@ importers:
         version: link:../../packages/actors-redis
       '@sigx/reactivity':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/serialize':
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       '@sigx/server':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
       '@sigx/server-renderer':
         specifier: 'catalog:'
-        version: 1.0.1(sigx@1.0.1)
+        version: 1.1.0(sigx@1.1.0)
       ioredis:
         specifier: ^5.11.1
         version: 5.11.1
       sigx:
         specifier: 'catalog:'
-        version: 1.0.1
+        version: 1.1.0
       undici:
         specifier: ^7.30.5
         version: 7.30.5
     devDependencies:
       '@sigx/vite':
         specifier: 'catalog:'
-        version: 1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -1894,22 +1894,22 @@ packages:
     resolution: {integrity: sha512-/yIe8f5TpNfIMqPVl+U/kNRTIxgKeCMLh7Br3GU6O0ngK870krb2Y6KYETLMnLQ6fVzPUgpmXoC83wGgI8awmQ==}
     hasBin: true
 
-  '@sigx/reactivity@1.0.1':
-    resolution: {integrity: sha512-4ju3C2Et2ZIkZTtchoTeQKnlelcv0iNFbq1JF/cWt1Q0l15e1vau+eoy6Tx+Wnk9+Z1CPHYwJWDHhLNZrWMdqw==}
+  '@sigx/reactivity@1.1.0':
+    resolution: {integrity: sha512-JBN50QPlgWahthcDyaajbc0U2Uq1Z0Jjjgg0epohwZRnWtP3gIiW1IUvrbWT2NrnOemkjnlZJKNHFwmebrrKTw==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@sigx/runtime-core@1.0.1':
-    resolution: {integrity: sha512-T1xfzWrAmRzZBNZh6xy0aQoPqLOFbHjy27ZMCakmRsZT2VjENBSwbvvFVKNz6QTiaBS+L/dUVghXKGNau6vRIw==}
+  '@sigx/runtime-core@1.1.0':
+    resolution: {integrity: sha512-LU1KEd6bzMybc6QYLfrzs+7ZC3kkIQuSJ1BTFHXKJ2pw5ZDsAkbJu7t/WuJ0WKeYrJgb/SGpX/NSEcLHPZZ+XQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      '@sigx/reactivity': ^1.0.1
+      '@sigx/reactivity': ^1.1.0
 
-  '@sigx/runtime-dom@1.0.1':
-    resolution: {integrity: sha512-SxiBl4/o1rXq4eqx8+HbSWv8gjv9Pp9m+XVwo/ghJnODNjZpzE9X50P8EjFcEs9VgmB+PUer258HYtBqLJx3yQ==}
+  '@sigx/runtime-dom@1.1.0':
+    resolution: {integrity: sha512-W+V4mgG9oVcGU+tV55O2qAryAWF/WvMEd+sYQrp4C+sMnVCv48Lo86kfNcONIFOdQ12MBISpExcgpmUXvwkXjw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
-      '@sigx/reactivity': ^1.0.1
-      '@sigx/runtime-core': ^1.0.1
+      '@sigx/reactivity': ^1.1.0
+      '@sigx/runtime-core': ^1.1.0
 
   '@sigx/runtime-terminal@0.13.0':
     resolution: {integrity: sha512-jWyJgdH794mbz1kEtxuEaqJn/G9ndHN06rXNE8GlaslqODetqJFms/EAzJF1/bm6YSwgoUAeKZGfdEiU65pAqA==}
@@ -1917,18 +1917,18 @@ packages:
       '@sigx/reactivity': ^1.0.0
       '@sigx/runtime-core': ^1.0.0
 
-  '@sigx/serialize@1.0.1':
-    resolution: {integrity: sha512-3cZFfYFlMU3KF9icY/KcjjVuqpdv576dTWXpdwtjKOzjoG+J7bVFIvQD37RmTcV6tBMC+oDl75WT57at136pyA==}
+  '@sigx/serialize@1.1.0':
+    resolution: {integrity: sha512-bX1+Yaxk1y/OJJiUp8c2NDH5VFq7hD4/sviMExmu8L/SwIu72XBBiufPWZdQzB6gW8UlvqOC0cx0hTh1IqP9OA==}
 
-  '@sigx/server-renderer@1.0.1':
-    resolution: {integrity: sha512-NuAdQWz+HYK0BzgO7fZC+dKnkIwmWAbW8qK/o/k4wUtipEy9YJba0muXMBbauc+sXlbFmB9ZOrCbe8+of9a5rQ==}
+  '@sigx/server-renderer@1.1.0':
+    resolution: {integrity: sha512-vdTXGu4Z+XmKUPn6MBmZARhFImfWb18MPSKVNBd/r64+70c9cjutSSOHF42p78XNRzzB6TqM+gZcu5XBdnbehA==}
     peerDependencies:
-      sigx: ^1.0.1
+      sigx: ^1.1.0
 
-  '@sigx/server@1.0.1':
-    resolution: {integrity: sha512-tBdDp3pE8o2QadatobwYzvKrG9duwvprp1pKAv9JBX8/OIHUcA8WOLo25W/X6vVfkzrkkuZ/Rjc60HSB6VX8pA==}
+  '@sigx/server@1.1.0':
+    resolution: {integrity: sha512-jbg3Z7sLK2zCie9XBn37PiwOJNyBmoqf1SWEcpJGEqbDY/s9dkcPp4QOCzQetygIYwwRIrofVhUl+MCqJYpsDQ==}
     peerDependencies:
-      sigx: ^1.0.1
+      sigx: ^1.1.0
 
   '@sigx/terminal-ui@0.13.0':
     resolution: {integrity: sha512-NLhHy0JtKXZqY+E3hY3YM2Yz/yvQVUsITReTQaDlAAEGNVXnDPxPqyO1cbFz1qXl/IjVe1bGeFOE8KHHbcqbsg==}
@@ -1948,16 +1948,16 @@ packages:
       '@sigx/reactivity': ^1.0.0
       '@sigx/runtime-core': ^1.0.0
 
-  '@sigx/vite@1.0.1':
-    resolution: {integrity: sha512-JPkMiGYzx4IfBrMeAtWWNZjmk7lHfGb9s0WxhjgSq67NyMzKOd3FU3zJULfKuQe+lRmLkqGEuX/5NdxDWyxAdA==}
+  '@sigx/vite@1.1.0':
+    resolution: {integrity: sha512-rN0CUmumD9RzRoZd2/oVdcvGo4ZgtgZu+NRtRH67VKL03wNu0IARwt4mXnYEw2NnAXX51Jhqnn6l8j0ckVK+nw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
-      '@sigx/resume': ^1.0.1
-      '@sigx/server': ^1.0.1
-      '@sigx/server-renderer': ^1.0.1
-      '@sigx/ssr-islands': ^1.0.1
-      sigx: ^1.0.1
+      '@sigx/resume': ^1.1.0
+      '@sigx/server': ^1.1.0
+      '@sigx/server-renderer': ^1.1.0
+      '@sigx/ssr-islands': ^1.1.0
+      sigx: ^1.1.0
       vite: '>=8.0.0'
     peerDependenciesMeta:
       '@sigx/resume':
@@ -2624,8 +2624,8 @@ packages:
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
-  sigx@1.0.1:
-    resolution: {integrity: sha512-ftYbPaCFUN4rQuiMWvaHC6yZKGc5xpN3SRQGEpJnzZ2j7mmGuqDveqK/6JgcklX0iDz5KAq2U3kXWqHNNduUSw==}
+  sigx@1.1.0:
+    resolution: {integrity: sha512-xe7qWnavAkH1m9E7T0Y1WynYQOFHVrFT0cnyiAzdCMiVuaGlWqvaykEghPAtSNgSo5YYh44CuhZxdwsrbComrg==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   size-limit@11.2.0:
@@ -3625,70 +3625,70 @@ snapshots:
 
   '@sigx/args@0.13.0': {}
 
-  '@sigx/cli@0.12.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))':
+  '@sigx/cli@0.12.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
     dependencies:
       '@sigx/args': 0.13.0
-      '@sigx/terminal': 0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+      '@sigx/terminal': 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
     transitivePeerDependencies:
       - '@sigx/reactivity'
       - '@sigx/runtime-core'
 
-  '@sigx/reactivity@1.0.1': {}
+  '@sigx/reactivity@1.1.0': {}
 
-  '@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1)':
+  '@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0)':
     dependencies:
-      '@sigx/reactivity': 1.0.1
-      '@sigx/serialize': 1.0.1
+      '@sigx/reactivity': 1.1.0
+      '@sigx/serialize': 1.1.0
 
-  '@sigx/runtime-dom@1.0.1(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))':
+  '@sigx/runtime-dom@1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
     dependencies:
-      '@sigx/reactivity': 1.0.1
-      '@sigx/runtime-core': 1.0.1(@sigx/reactivity@1.0.1)
+      '@sigx/reactivity': 1.1.0
+      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
 
-  '@sigx/runtime-terminal@0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))':
+  '@sigx/runtime-terminal@0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
     dependencies:
-      '@sigx/reactivity': 1.0.1
-      '@sigx/runtime-core': 1.0.1(@sigx/reactivity@1.0.1)
+      '@sigx/reactivity': 1.1.0
+      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
 
-  '@sigx/serialize@1.0.1': {}
+  '@sigx/serialize@1.1.0': {}
 
-  '@sigx/server-renderer@1.0.1(sigx@1.0.1)':
+  '@sigx/server-renderer@1.1.0(sigx@1.1.0)':
     dependencies:
-      '@sigx/serialize': 1.0.1
-      sigx: 1.0.1
+      '@sigx/serialize': 1.1.0
+      sigx: 1.1.0
 
-  '@sigx/server@1.0.1(sigx@1.0.1)':
+  '@sigx/server@1.1.0(sigx@1.1.0)':
     dependencies:
-      '@sigx/serialize': 1.0.1
-      sigx: 1.0.1
+      '@sigx/serialize': 1.1.0
+      sigx: 1.1.0
 
-  '@sigx/terminal-ui@0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))':
+  '@sigx/terminal-ui@0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
     dependencies:
-      '@sigx/reactivity': 1.0.1
-      '@sigx/runtime-core': 1.0.1(@sigx/reactivity@1.0.1)
-      '@sigx/terminal-zero': 0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+      '@sigx/reactivity': 1.1.0
+      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
+      '@sigx/terminal-zero': 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
 
-  '@sigx/terminal-zero@0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))':
+  '@sigx/terminal-zero@0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
     dependencies:
-      '@sigx/reactivity': 1.0.1
-      '@sigx/runtime-core': 1.0.1(@sigx/reactivity@1.0.1)
-      '@sigx/runtime-terminal': 0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+      '@sigx/reactivity': 1.1.0
+      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
+      '@sigx/runtime-terminal': 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
 
-  '@sigx/terminal@0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))':
+  '@sigx/terminal@0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))':
     dependencies:
-      '@sigx/reactivity': 1.0.1
-      '@sigx/runtime-core': 1.0.1(@sigx/reactivity@1.0.1)
-      '@sigx/runtime-terminal': 0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
-      '@sigx/terminal-ui': 0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
-      '@sigx/terminal-zero': 0.13.0(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+      '@sigx/reactivity': 1.1.0
+      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
+      '@sigx/runtime-terminal': 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
+      '@sigx/terminal-ui': 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
+      '@sigx/terminal-zero': 0.13.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
 
-  '@sigx/vite@1.0.1(@sigx/server-renderer@1.0.1(sigx@1.0.1))(@sigx/server@1.0.1(sigx@1.0.1))(sigx@1.0.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@sigx/vite@1.1.0(@sigx/server-renderer@1.1.0(sigx@1.1.0))(@sigx/server@1.1.0(sigx@1.1.0))(sigx@1.1.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
-      sigx: 1.0.1
+      sigx: 1.1.0
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     optionalDependencies:
-      '@sigx/server': 1.0.1(sigx@1.0.1)
-      '@sigx/server-renderer': 1.0.1(sigx@1.0.1)
+      '@sigx/server': 1.1.0(sigx@1.1.0)
+      '@sigx/server-renderer': 1.1.0(sigx@1.1.0)
 
   '@sindresorhus/is@7.2.0': {}
 
@@ -4383,11 +4383,11 @@ snapshots:
 
   siginfo@2.0.0: {}
 
-  sigx@1.0.1:
+  sigx@1.1.0:
     dependencies:
-      '@sigx/reactivity': 1.0.1
-      '@sigx/runtime-core': 1.0.1(@sigx/reactivity@1.0.1)
-      '@sigx/runtime-dom': 1.0.1(@sigx/reactivity@1.0.1)(@sigx/runtime-core@1.0.1(@sigx/reactivity@1.0.1))
+      '@sigx/reactivity': 1.1.0
+      '@sigx/runtime-core': 1.1.0(@sigx/reactivity@1.1.0)
+      '@sigx/runtime-dom': 1.1.0(@sigx/reactivity@1.1.0)(@sigx/runtime-core@1.1.0(@sigx/reactivity@1.1.0))
 
   size-limit@11.2.0:
     dependencies:

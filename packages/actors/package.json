@@ -1,7 +1,7 @@
 {
     "name": "@sigx/actors",
     "version": "0.12.0",
-    "description": "Virtual actors for SignalX \u2014 addressable, single-threaded, persistent server state",
+    "description": "Virtual actors for SignalX — addressable, single-threaded, persistent server state",
     "type": "module",
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
@@ -128,11 +128,11 @@
         "access": "public"
     },
     "peerDependencies": {
-        "@sigx/reactivity": "catalog:",
-        "@sigx/runtime-core": "catalog:",
-        "@sigx/serialize": "catalog:",
-        "@sigx/server": "catalog:",
-        "@sigx/vite": "catalog:",
+        "@sigx/reactivity": "^1.0.0",
+        "@sigx/runtime-core": "^1.0.0",
+        "@sigx/serialize": "^1.0.0",
+        "@sigx/server": "^1.0.0",
+        "@sigx/vite": "^1.0.0",
         "undici": ">=6",
         "vite": ">=6"
     },

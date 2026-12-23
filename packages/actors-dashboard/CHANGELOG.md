@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The core peer ranges are now `^1.0.0` (were `^1.0.1`). Nothing in the package
+  needs 1.0.1; build and tests pass on core 1.0.0.
+
 ## [0.11.0] - 2026-09-23
 
 ### Changed

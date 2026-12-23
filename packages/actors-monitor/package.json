@@ -61,7 +61,7 @@
     },
     "peerDependencies": {
         "@sigx/actors": "^0.12.0",
-        "@sigx/reactivity": "catalog:"
+        "@sigx/reactivity": "^1.0.0"
     },
     "peerDependenciesMeta": {
         "@sigx/actors": {
