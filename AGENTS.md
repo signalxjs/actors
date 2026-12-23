@@ -219,13 +219,13 @@ detects one.
 **In CI they run, and the split between what gates and what does not is the
 whole design.** The `Bench` workflow (`.github/workflows/bench.yml`) fires on a
 PR touching `packages/**`, `benchmarks/**` or the lockfile and measures the base
-ref against the head ref in **interleaved, counterbalanced rounds** on the
-dedicated bench VM (#98, ported from core#639): even rounds base-first, odd
+ref against the head ref in **interleaved, counterbalanced rounds** on one
+hosted runner (#98, ported from core#639): even rounds base-first, odd
 rounds head-first, so machine drift cancels in the paired deltas instead of
 accruing to whichever side ran second — sequentially, that order was worth a
 measured ~+2% to the head. The PR comment is a *verdict* per row, not a bare
 delta. `pnpm bench:compare`'s local baseline stays per-machine and gitignored
-for the same reason it always was. To judge any two refs on the VM without
+for the same reason it always was. To judge any two refs without
 opening a PR: `gh workflow run bench.yml -f base=<ref> -f head=<ref>
 -f rounds=7` (`-f enforce=true` makes a unanimous timing regression fail the
 run — the deliberate proof mode, never the PR path).

@@ -193,10 +193,9 @@ value wherever it appears in a log:
 | `TESTENV_LOAD_RG` | `LOAD_RG` |
 | `TESTENV_LOAD_VM` | `LOAD_VM` |
 
-Azure auth is the same OIDC federated identity the Bench workflow uses
+Azure auth is an OIDC federated identity
 (`AZURE_CLIENT_ID` / `AZURE_TENANT_ID` / `AZURE_SUBSCRIPTION_ID` — no
-client secret exists to leak). Beyond what Bench needs, that identity
-requires:
+client secret exists to leak). That identity requires:
 
 - **Azure Kubernetes Service Cluster User** + **Contributor** on the AKS
   cluster (get-credentials, node-pool add/delete);
