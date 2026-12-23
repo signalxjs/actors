@@ -453,4 +453,5 @@ Two traps recorded there because both are silent:
   `globalThis`) and the global only as the fallback; every handler the object
   and the Worker own enters it. `ctx.actor()` never had the problem — it
   dispatches through the activating host. Only workerd enforces the I/O
-  ownership, so the regression pin lives in `__tests__/workers/host-scope.test.ts`.
+  ownership, so the regression pin lives in
+  `packages/actors-cloudflare/__tests__/workers/host-scope.test.ts`.

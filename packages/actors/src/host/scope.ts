@@ -38,7 +38,7 @@ async function hostScope(): Promise<HostScope | null> {
             console.warn(
                 '[sigx actors] runWithHost needs AsyncLocalStorage (node:async_hooks), which ' +
                     'this runtime does not provide — ambient actor() falls back to the last ' +
-                    'host started. On Cloudflare Workers enable `nodejs_compat`.'
+                    'host started. On Cloudflare Workers enable `nodejs_compat` (or `nodejs_als`).'
             );
         }
         return null;
