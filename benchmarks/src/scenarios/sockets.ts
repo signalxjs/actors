@@ -29,6 +29,7 @@
  */
 import { fileURLToPath } from 'node:url';
 import { runWsLoad } from '../../../perf/aks/deploy/ws-load.mjs';
+import { refuseHttpFallback } from '../transport-gate.ts';
 import type { Metric, RunContext, Scenario } from '../types.ts';
 
 const CONTEXT = process.env.INFRA_WS_CONTEXT ?? process.env.INFRA_CONTEXT ?? '';
@@ -107,7 +108,7 @@ export interface RunResult {
 // exactly the drift it exists to catch — the metric mapping below is the
 // part most likely to be silently wrong.
 async function drive(values: Record<string, unknown>): Promise<RunResult> {
-    return await runWsLoad({
+    const result = await runWsLoad({
         context: CONTEXT,
         namespace: NAMESPACE,
         release: RELEASE,
@@ -117,6 +118,8 @@ async function drive(values: Record<string, unknown>): Promise<RunResult> {
         workload: WORKLOAD,
         values
     });
+    // Here rather than per scenario, so none can record HTTP as tcp (#522).
+    return refuseHttpFallback(result);
 }
 
 /**

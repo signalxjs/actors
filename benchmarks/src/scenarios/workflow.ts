@@ -32,6 +32,7 @@
 import { fileURLToPath } from 'node:url';
 import { runWfLoad } from '../../../perf/aks/deploy/wf-load.mjs';
 import type { WfLoadResult, WfLoadRow } from '../../../perf/aks/deploy/wf-load.d.mts';
+import { refuseHttpFallback } from '../transport-gate.ts';
 import type { Metric, RunContext, Scenario } from '../types.ts';
 
 const CONTEXT = process.env.INFRA_WF_CONTEXT ?? process.env.INFRA_CONTEXT ?? '';
@@ -92,7 +93,7 @@ async function drive(values: Record<string, unknown>): Promise<WfLoadResult> {
     // 8 in every fan-out rung. The generator derives one from its knobs
     // too; this is the harness-side belt to that suspender, and it lets a
     // deployed generator that predates the derivation still seed correctly.
-    return await runWfLoad({
+    const result = await runWfLoad({
         context: CONTEXT,
         namespace: NAMESPACE,
         release: RELEASE,
@@ -107,6 +108,8 @@ async function drive(values: Record<string, unknown>): Promise<WfLoadResult> {
             ...values
         }
     });
+    // Here rather than per scenario, so none can record HTTP as tcp (#522).
+    return refuseHttpFallback(result);
 }
 
 /** The rung label: the rate the FLEET was offered, not one pod's share. */
