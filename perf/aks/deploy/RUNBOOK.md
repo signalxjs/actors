@@ -22,6 +22,11 @@ cluster, using the [`sigx-actors-test` chart](chart/) and the
 >
 > The driver also printed the deployment's shape and refused runs across
 > two shapes. Set `INFRA_SHAPE` yourself, or a comparison is unguarded.
+>
+> `pnpm bench:ws` and `pnpm bench:wf` apply the driver's `TRANSPORT=tcp` rule
+> themselves: with that knob in `INFRA_SHAPE`, a scenario fails without a
+> result when a host lacks the tcp transport or a link fell back to HTTP.
+> They print a warning when the fallback count was not collected.
 
 Set once, used by every command below:
 
