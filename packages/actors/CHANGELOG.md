@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-23
+
 ### Added
 
 - **`@sigx/actors/testing` is a published entry** (#491). The shared

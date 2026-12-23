@@ -7,6 +7,8 @@
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-23
+
 ### Added
 
 - **`createWorkerHandler()` returns `boot(env): Promise<Host>`** (#457) —
@@ -20,6 +22,10 @@
   `actor()` threw `no host is running`. `await handler.boot(env)` before
   the route replaces the synthetic-request or rebuild-the-app workarounds.
   `WorkerHandler` gains the method.
+  A route outside the handler must also enter the host's scope:
+  `runWithHost(await handler.boot(env), () => …)`, with `runWithHost` from
+  `@sigx/actors/host`. After `boot()` alone, its ambient hop still resolves
+  through whichever host in the isolate started last (#456).
 
 ### Fixed
 
