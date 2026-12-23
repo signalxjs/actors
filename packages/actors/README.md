@@ -7,7 +7,7 @@ objects riding the serverFn wire protocol.
 pnpm add @sigx/actors
 ```
 
-Peer dependencies, all on core's **1.0** line (`^1.0.1`) — required:
+Peer dependencies, all on core's **1.0** line (`^1.0.0`) — required:
 `@sigx/serialize`, `@sigx/server` and `@sigx/reactivity`. Optional: `@sigx/runtime-core` (the `./app` integration), plus
 `@sigx/vite` and `vite` >= 6 (the build plugin).
 
