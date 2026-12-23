@@ -25,7 +25,7 @@ overturned by an issue comment rather than rediscovered.
 |---|---|---|
 | Target | make.com-class: ~1,000 runs/s sustained cluster-wide, ~1M runs asleep at once, 100+ hosts, multi-tenant | A mid-scale target (100 runs/s, 20 hosts) needs only phases 0–2 below; phases 3–4 become optional |
 | Language | Node-first. The 2026-09-02 "Go host PoC bar" (`BASELINES.md` §2026-09-02) stays a comparison bar | If a Go host is the plan, B3 (one host per core) is deprioritised and the ladder's job becomes defining that host's contract |
-| Estate | The Azure rig may grow within reason: `POOL_MAX` ~16, one D8 pool, 1–2 h soak sessions | G1, G2 and G3 are all **measured** (§2026-09-08, twice); sixteen hosts on four D8s is the largest fleet any figure here rests on |
+| Estate (retired December 2026) | The Azure rig may grow within reason: `POOL_MAX` ~16, one D8 pool, 1–2 h soak sessions | G1, G2 and G3 are all **measured** (§2026-09-08, twice); sixteen hosts on four D8s is the largest fleet any figure here rests on |
 
 ## The honest answer today
 

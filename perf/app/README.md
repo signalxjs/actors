@@ -1,10 +1,9 @@
 # perf/app — the Tier-3 system under test
 
-> **Not an example.** This is the app the AKS harness deploys and measures:
-> `INFRA_URL` points at it, `edge-ladder.mjs` drives its `Room#recent` and
-> `postMessage`, `infra.test.ts` runs against its namespace, and
-> `INFRA_SHAPE` is computed from the runtime knobs below, read back off its
-> live Deployment.
+> **Not an example.** This is the app the recorded Tier-3 `infra/*` numbers
+> were measured on, in an Azure environment that is now retired.
+> `perf/aks/__tests__/infra.test.ts` still runs against any deployment of it
+> (`INFRA_URL` points at one).
 >
 > **It is pinned.** Changing an actor body, a knob default or the chart here
 > invalidates the recorded Tier-3 baselines in `benchmarks/BASELINES.md` —
@@ -88,10 +87,10 @@ The work is chunked with a yield between slices, which is the load-bearing
 detail: a pool gives a key many activations, not many threads, so one
 unbroken synchronous loop overlaps with nothing.
 
-## Image + AKS
+## Image
 
 ```sh
 TAG=$(git rev-parse --short HEAD)
-az acr build --registry <acr> --image sigx-chat:$TAG \
-  --platform linux/amd64 --file perf/app/Dockerfile .
+docker build --platform linux/amd64 -t <registry>/sigx-chat:$TAG \
+  --file perf/app/Dockerfile .
 ```

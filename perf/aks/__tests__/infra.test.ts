@@ -15,8 +15,8 @@
  *   INFRA_URL=https://chat.example.net \
  *   INFRA_AUTH_SECRET=… INFRA_OPS_SECRET=… pnpm test:infra
  *
- * `testenv.mjs test` exports all three from the live release, so the
- * normal way to run this is `node testenv.mjs test`.
+ * Point the three at any deployment of `perf/app`; the two secrets are the
+ * release's `authSecret` and `opsSecret`.
  *
  * Deliberately pure HTTP: the suite knows nothing about Kubernetes, so it
  * works against any deployment of this app. Only the chaos section shells
@@ -40,9 +40,8 @@ const RELEASE = process.env.INFRA_RELEASE ?? 'chat';
 
 /**
  * The knobs the deployment may have been brought up with. Each gates the
- * suite that asserts it, so a default deployment stays green — and each is
- * also part of `INFRA_SHAPE`, so the perf half refuses to compare across
- * them. `testenv.mjs` exports all of these from the live release.
+ * suite that asserts it, so a default deployment stays green — and set
+ * the variable to whatever the release was installed with.
  */
 const MAX_ACTIVATIONS = Number(process.env.INFRA_MAX_ACTIVATIONS ?? 0);
 const SWEEP_INTERVAL_MS = Number(process.env.INFRA_SWEEP_INTERVAL_MS ?? 60_000);
@@ -468,14 +467,11 @@ describe.skipIf(!ready)('infra: the app works end to end', () => {
     }, 180_000);
 });
 
-describe.skipIf(!ready)('infra: the serverFn id the load ladder drives still resolves', () => {
+describe.skipIf(!ready)('infra: the serverFn id derived from the build still resolves', () => {
     // The id is emitted by the build: the stable `<id>/<name>` key since
-    // core 1.0, a moving `postMessage_fn_<hash>` before it. `edge-ladder.mjs`
-    // used to carry a hashed one pasted in, and it had rotted from
-    // `…_6c5508cb` to `…_2b42ef63` unnoticed — silently, because a stale id
-    // 404s, a 404 is CHEAPER than a real write, and `infra/write-mix` reads
-    // the difference as extra throughput rather than as a broken run. One
-    // request here, and it fails before any VM budget is spent.
+    // core 1.0, a moving `postMessage_fn_<hash>` before it. A
+    // pasted copy once rotted from `…_6c5508cb` to `…_2b42ef63` unnoticed:
+    // a stale id 404s, and a load run reads the cheap 404s as throughput.
     it('accepts a signed call to the postMessage serverFn', async () => {
         const room = `fnid-${Date.now().toString(36)}`;
         const res = await fetch(`${URL_BASE}/_sigx/fn/${postMessageFnId()}`, {
@@ -811,7 +807,7 @@ describe.skipIf(!ready || !MIGRATED_ROOM)(
     'infra: migrateState upgrades a record written by the previous image',
     () => {
         // The only assertion here that structurally needs TWO deploys —
-        // `testenv.mjs migrate-check` sets it up and exports the room name.
+        // RUNBOOK (m) sets it up; INFRA_MIGRATED_ROOM carries the room name.
         // No fixture and no test-only endpoint: a v1 record is simply what
         // the previous image wrote.
         it('reads the old history back, at the new version', async () => {

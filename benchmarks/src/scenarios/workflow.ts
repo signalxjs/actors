@@ -1,8 +1,8 @@
 /**
  * Tier 3 — the workflow engine under scale-out (#297, the #85 workload).
  *
- * A third axis within Tier 3, and like `sockets/*` not comparable with
- * `infra/*`: driven from a Job INSIDE the cluster straight at the Service,
+ * An axis of its own within Tier 3, not comparable with `sockets/*` or the
+ * historical `infra/*` figures: driven from a Job INSIDE the cluster straight at the Service,
  * no ingress, no TLS, no load VM. What it measures is an ENGINE — runs
  * started and completed per second, end-to-end run latency per template,
  * the delay-node wake lag, what a fan-out join costs, what a lost wake
@@ -16,10 +16,10 @@
  *
  *   BENCH_WF=1 INFRA_WF_CONTEXT=… INFRA_WF_IMAGE=… INFRA_WF_IMAGE_TAG=… pnpm bench:wf
  *
- * `testenv.mjs wf-bench` assembles that env from the live release, and the
- * shape it stamps carries the engine's HOST knobs (`WF_*`), so a run under
- * a different timer threshold or reminder tick is refused rather than
- * compared.
+ * Any cluster running `perf/aks/deploy/chart` will do. Set `INFRA_SHAPE` by
+ * hand, prefixed `wf` and carrying the engine's HOST knobs (`WF_*`), so a
+ * run under a different timer threshold or reminder tick is refused rather
+ * than compared.
  *
  * **Give it `--runs=1`.** A warmup ladder plus the measured ones is several
  * minutes of a paid cluster per extra run.
@@ -47,7 +47,7 @@ export const WF_ENABLED =
     process.env.BENCH_WF === '1' && CONTEXT !== '' && IMAGE !== '' && IMAGE_TAG !== '';
 
 export function wfHint(): string | null {
-    if (process.env.BENCH_WF !== '1') return 'set BENCH_WF=1 (and see `testenv.mjs wf-bench`)';
+    if (process.env.BENCH_WF !== '1') return 'set BENCH_WF=1';
     const missing = [
         CONTEXT === '' ? 'INFRA_WF_CONTEXT' : null,
         IMAGE === '' ? 'INFRA_WF_IMAGE' : null,

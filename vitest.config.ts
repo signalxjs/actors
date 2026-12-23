@@ -19,10 +19,9 @@ export default defineConfig({
         // `perf/` carries two suites, and they are not alike. The INFRA one
         // tests a DEPLOYMENT — proxy behaviour, sealed mounts, chaos — which
         // no package-level test can reach; it skips itself without
-        // INFRA_URL, so `pnpm test` and CI are unaffected. The other is
-        // testenv.mjs's identity-validation guard, and that one runs
-        // ALWAYS: it is what keeps a private estate's names from returning
-        // as defaults in a public repo.
+        // INFRA_URL, so `pnpm test` and CI are unaffected. The other
+        // covers the rig itself — the workflow engine, the load runners, the
+        // charts — and runs ALWAYS.
         include: [
             'packages/**/__tests__/**/*.test.{ts,tsx}',
             'perf/**/__tests__/**/*.test.ts',

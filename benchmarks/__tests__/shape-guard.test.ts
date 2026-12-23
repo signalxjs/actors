@@ -1,7 +1,7 @@
 /**
  * The INFRA_SHAPE comparison contract lives in ONE place — `src/shape.mjs`,
- * plain ESM so `perf/aks/deploy/testenv.mjs` can import it at runtime on
- * any Node in the CI matrix — and `env.ts`'s `envMismatch` must route
+ * plain ESM so a script can import it at runtime on any Node in the CI
+ * matrix — and `env.ts`'s `envMismatch` must route
  * through it. The conformance case at the bottom is what keeps the two
  * from drifting apart: a second copy of "how do two shapes compare" is
  * exactly how a hand-run and a recorded run would start disagreeing about

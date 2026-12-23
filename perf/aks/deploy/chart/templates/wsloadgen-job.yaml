@@ -14,8 +14,8 @@
 #
 #   kubectl -n <ns> logs job/<release>-wsloadgen-<suffix> | grep '^{' | jq -s
 #
-# `testenv.mjs ws-load` does all of that, aggregates across pods and prints
-# the merged rows — this file is what it renders.
+# `pnpm bench:ws` does all of that (through `deploy/ws-load.mjs`) and
+# aggregates across pods — this file is what it renders.
 {{- if .Values.wsLoadgen.enabled }}
 {{- if not .Values.wsLoadgen.nameSuffix }}
 {{- fail "wsLoadgen.nameSuffix is required: Jobs are immutable, every run needs a unique name (e.g. --set wsLoadgen.nameSuffix=$(date +%s)-$RANDOM)" }}

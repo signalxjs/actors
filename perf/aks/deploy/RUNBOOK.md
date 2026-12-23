@@ -1,16 +1,32 @@
-# AKS test runbook
+# Kubernetes test runbook
 
-The full scale-out / perf / failure test for `@sigx/actors` on AKS, using
-the [`sigx-actors-test` chart](chart/) and the
+The scale-out / perf / failure test for `@sigx/actors` on a Kubernetes
+cluster, using the [`sigx-actors-test` chart](chart/) and the
 [`perf/aks` harness](../README.md).
+
+> **The Azure (AKS) environment this was written on was retired in December
+> 2026**, together with its driver (`testenv.mjs`), its `Cluster test`
+> workflow and the same-region load VM. Scenarios (a)–(k) are plain
+> `kubectl` and `helm` and work on any cluster. From (l) on, commands that
+> name `testenv.mjs` are the RECORD of how the numbers in
+> `benchmarks/BASELINES.md` were taken; they no longer run. On another
+> cluster, use:
+>
+> | Recorded command | Now |
+> |---|---|
+> | `testenv.mjs ws-up k=v …` | `helm upgrade $RELEASE perf/aks/deploy/chart -n $NS --reset-then-reuse-values --set socket.enabled=true --set k=v …` |
+> | `testenv.mjs ws-load …`, `ws-bench` | `BENCH_WS=1 INFRA_WS_CONTEXT=<kube context> INFRA_WS_IMAGE=<registry>/sigx-actors-test INFRA_WS_IMAGE_TAG=<tag> pnpm bench:ws`; the ladders are `INFRA_WS_*` variables (`benchmarks/src/scenarios/sockets.ts`) |
+> | `testenv.mjs wf-load …`, `wf-bench` | the same with `BENCH_WF`, `INFRA_WF_*` and `pnpm bench:wf` (`benchmarks/src/scenarios/workflow.ts`) |
+> | `testenv.mjs test` | `INFRA_URL=… INFRA_AUTH_SECRET=… INFRA_OPS_SECRET=… pnpm test:infra` |
+> | `testenv.mjs load`, `bench`, `baseline`, `cluster-test.yml` | nothing; they needed the Azure load VM |
+>
+> The driver also printed the deployment's shape and refused runs across
+> two shapes. Set `INFRA_SHAPE` yourself, or a comparison is unguarded.
 
 Set once, used by every command below:
 
 ```sh
-SUBSCRIPTION=<subscription>  # the Azure subscription holding the cluster
-RG=<resource-group>          # the AKS cluster's resource group
-CLUSTER=<aks-cluster-name>
-ACR=<acr-name>               # attached to (or pull-permitted for) the cluster
+REGISTRY=<registry>          # one your cluster can pull from
 NS=sigx-actors-test          # namespace
 RELEASE=sigx                 # helm release; resources are $RELEASE-host etc.
 # "loadgen JSON" = the one-line summary a load Job prints on stdout:
@@ -25,23 +41,11 @@ scenario — that live view is scenario (j).
 ## 0. One-time setup
 
 ```sh
-brew install helm                          # if missing
-az account set --subscription $SUBSCRIPTION
-az aks get-credentials -g $RG -n $CLUSTER
-
-# Dedicated, tainted node pool — 4 nodes: 3 host + 1 redis (the chart's
-# mutual required anti-affinity partitions them). Autoscale up to 8 for
-# the HPA scenario; min 0 so idle sessions cost nothing.
-az aks nodepool add \
-  --resource-group $RG --cluster-name $CLUSTER \
-  --name sigxactors --mode User \
-  --node-vm-size Standard_D2ls_v6 \
-  --node-count 4 \
-  --enable-cluster-autoscaler --min-count 0 --max-count 8 \
-  --labels workload=sigx-actors-test \
-  --node-taints workload=sigx-actors-test:NoSchedule
-# SKU fallback if D2ls_v6 is unavailable in your region: Standard_D2als_v6.
-
+# The pods select and tolerate a dedicated pool: nodes labelled
+# `workload=sigx-actors-test` and tainted
+# `workload=sigx-actors-test:NoSchedule`. Give it 4 nodes — 3 host + 1 redis
+# (the chart's mutual required anti-affinity partitions them) — and an
+# autoscaler up to 8 for the HPA scenario.
 kubectl create namespace $NS
 
 # The edge hash, half of the locality composition, needs TWO cluster-wide
@@ -64,8 +68,7 @@ kubectl create namespace $NS
 #     a variable no `map` defines is nil in Lua, the balancer hashes ""
 #     for every request, and the whole actor path — tokened or not — lands
 #     on one pod (read off the balancer's code, not yet observed on a
-#     cluster; `testenv.mjs up` refuses to release the chart until the map
-#     is programmed). If the ConfigMap already carries an `http-snippet`
+#     cluster). If the ConfigMap already carries an `http-snippet`
 #     (a shared cluster), merge the map into it by hand instead of letting
 #     this patch overwrite it.
 #
@@ -73,18 +76,8 @@ kubectl create namespace $NS
 # `--annotations-risk-level=Critical` as a controller arg crash-loops
 # v1.15.1 with `unknown flag`. And a running controller does not re-read
 # either key, so the restart is part of the step, not a precaution.
-# `testenv.mjs edge-hash` does all of (a) and (b) — and is what to use from
-# the Actions tab, where the cluster credentials actually are. It MERGES
-# the map into whatever http-snippet is already present (printing the
-# before and after), is idempotent, restarts the controller, and verifies
-# against the PROGRAMMED nginx.conf rather than the ConfigMap. It stays a
-# separate verb because the two settings are cluster-wide: `up` refuses
-# rather than fixing a shared cluster underneath whoever else is on it.
-node perf/aks/deploy/testenv.mjs edge-hash
-
-# …or by hand, which is the same thing. ⚠ This patch REPLACES the
-# http-snippet — on a shared cluster read it first and merge, or use the
-# verb above, which does.
+# ⚠ This patch REPLACES the http-snippet — on a shared cluster read it first
+# and merge.
 kubectl -n ingress-nginx patch configmap ingress-nginx-controller \
   -p '{"data":{"annotations-risk-level":"Critical","http-snippet":"map $http_x_sigx_actor_route $sigx_hash { \"\" $request_id; default $http_x_sigx_actor_route; }"}}'
 kubectl -n ingress-nginx rollout restart deploy/ingress-nginx-controller
@@ -118,102 +111,25 @@ distinct tokens reach more than one, untokened calls reach more than one —
 so a missed step here fails the suite rather than quietly reading as
 "locality does not help" (or, with the map missing, as a perfect pin).
 
-## 1. Build + deploy — one command
-
-`testenv.mjs` owns the whole environment so a measurement is reproducible
-and a teardown is not a checklist. Shape values (`POOL`, `POOL_SIZE`,
-`LOAD_VM_SIZE`, namespaces, …) have generic defaults; identity values
-(`RG`, `CLUSTER`, `ACR`, `LOCATION`, `CHAT_HOST`, `DNS_ZONE`, `DNS_RG`,
-`LOAD_RG`, `LOAD_VM`) deliberately have none — they name YOUR Azure
-estate, and this file is public. Export them once in your shell profile;
-a verb fails fast naming exactly what it is missing. `up` is idempotent:
-
-```sh
-cd perf/aks/deploy
-node testenv.mjs up       # node pool + both images + both releases + DNS
-node testenv.mjs status   # replicas, how many NODES they span, VM, endpoint
-node testenv.mjs load     # the edge ladder from a same-region VM
-node testenv.mjs down     # releases, DNS, load VM, node pool — all of it
-```
-
-`status` prints the node spread deliberately: replicas sharing a node add
-far less capacity than their count suggests (see #183), and that is
-invisible in `kubectl get deploy`. It also flags the load VM as billable,
-because an idle VM is the thing you forget.
-
-`load` mints a signed session cookie from the release's own `authSecret`,
-so the guarded endpoints are exercised the way a browser exercises them,
-and passes anything you append as ladder env — e.g.
-`node testenv.mjs load LADDER=64,128,256 MIX=0.2 DURATION_MS=60000`.
-The generator itself is [`edge-ladder.mjs`](edge-ladder.mjs): forked
-workers (one Node process is single-core for this shape), closed-loop, and
-it mints the **routing token** exactly as the client library does — without
-it an edge hash has nothing to hash and locality measurements silently
-read as no-ops.
-
-**Measure from the same region.** A laptop over the Atlantic reports
-`concurrency ÷ RTT` and nothing about the deployment: 8 workers × 71 ms is
-106 ops/s no matter how fast the cluster is.
-
-## 1b. Build + deploy by hand
+## 1. Build + deploy
 
 ```sh
 cd <repo root>
 TAG=$(git rev-parse --short HEAD)
-az acr build --registry $ACR \
-  --image sigx-actors-test:$TAG \
-  --platform linux/amd64 \
+docker build --platform linux/amd64 -t $REGISTRY/sigx-actors-test:$TAG \
   --file perf/aks/Dockerfile .
+docker push $REGISTRY/sigx-actors-test:$TAG
 
 helm install $RELEASE perf/aks/deploy/chart \
-  -n $NS --set image.tag=$TAG
+  -n $NS --set image.repository=$REGISTRY/sigx-actors-test --set image.tag=$TAG
 # upgrades: helm upgrade $RELEASE ... --reuse-values --set image.tag=$NEWTAG
 ```
 
 Secrets are generated on first install and preserved across upgrades.
 
-## 1c. Running from GitHub Actions
-
-The `Cluster test` workflow (`.github/workflows/cluster-test.yml`) dispatches
-any `testenv.mjs` verb from the Actions tab, on a plain `ubuntu-latest`
-runner — every step is orchestration; the measurements happen in-cluster
-(loadgen Jobs) and on the same-region load VM. The estate's identity comes
-from Actions **secrets**, one per required env var, so GitHub masks each
-value wherever it appears in a log:
-
-| Secret | testenv env var |
-|---|---|
-| `TESTENV_RG` | `RG` |
-| `TESTENV_CLUSTER` | `CLUSTER` |
-| `TESTENV_ACR` | `ACR` |
-| `TESTENV_LOCATION` | `LOCATION` |
-| `TESTENV_DNS_ZONE` | `DNS_ZONE` |
-| `TESTENV_DNS_RG` | `DNS_RG` |
-| `TESTENV_CHAT_HOST` | `CHAT_HOST` |
-| `TESTENV_LOAD_RG` | `LOAD_RG` |
-| `TESTENV_LOAD_VM` | `LOAD_VM` |
-
-Azure auth is an OIDC federated identity
-(`AZURE_CLIENT_ID` / `AZURE_TENANT_ID` / `AZURE_SUBSCRIPTION_ID` — no
-client secret exists to leak). That identity requires:
-
-- **Azure Kubernetes Service Cluster User** + **Contributor** on the AKS
-  cluster (get-credentials, node-pool add/delete);
-- **AcrPush** plus `Microsoft.ContainerRegistry/registries/scheduleRun/action`
-  on the registry (`az acr build`);
-- **DNS Zone Contributor** on the zone;
-- **Contributor scoped to the load-VM resource group**, pre-created once out
-  of band — `az group create` on an existing RG is an idempotent PUT the
-  scoped role permits, `down` can delete it, and `run-command` works, all
-  without any subscription-scope rights.
-- If the cluster is AAD-enabled with Azure RBAC: **Azure Kubernetes Service
-  RBAC Cluster Admin** on the cluster. `testenv.mjs` converts the kubeconfig
-  with `kubelogin -l azurecli` automatically when needed.
-
-`down` is guarded by a typed confirmation input (it deletes the node pool,
-the DNS record and the load-VM resource group), and the workflow's
-concurrency group queues runs rather than overlapping them — the cluster is
-one shared environment.
+**Measure from close by.** A laptop over the Atlantic reports
+`concurrency ÷ RTT` and nothing about the deployment: 8 workers × 71 ms is
+106 ops/s no matter how fast the cluster is.
 
 ## 2. Monitoring from your own terminal
 
@@ -242,7 +158,7 @@ load() {  # load <mode> <concurrency> <durationS> [extra --set flags...]
   local mode=$1 c=$2 dur=$3; shift 3
   helm template $RELEASE perf/aks/deploy/chart -n $NS \
     -s templates/loadgen-job.yaml \
-    --set image.tag=$TAG --set loadgen.enabled=true \
+    --set image.repository=$REGISTRY/sigx-actors-test --set image.tag=$TAG --set loadgen.enabled=true \
     --set loadgen.nameSuffix=$(date +%s)-$RANDOM \
     --set loadgen.mode=$mode --set loadgen.concurrency=$c \
     --set loadgen.durationS=$dur "$@" | kubectl apply -n $NS -f -
@@ -433,18 +349,19 @@ through the ingress. Deploy:
 
 ```sh
 TAG=$(git rev-parse --short HEAD)
-az acr build --registry $ACR --image sigx-chat:$TAG \
-  --platform linux/amd64 --file perf/app/Dockerfile .
+docker build --platform linux/amd64 -t $REGISTRY/sigx-chat:$TAG \
+  --file perf/app/Dockerfile .
+docker push $REGISTRY/sigx-chat:$TAG
 kubectl create namespace sigx-chat
-helm install chat perf/app/deploy/chart -n sigx-chat --set image.tag=$TAG
-az network dns record-set a add-record -g <dns-rg> -z <zone> \
-  -n chat -a <ingress-lb-ip> --ttl 300
+helm install chat perf/app/deploy/chart -n sigx-chat \
+  --set image.repository=$REGISTRY/sigx-chat --set image.tag=$TAG \
+  --set ingress.host=chat.<zone>
+# then an A record for chat.<zone> pointing at the ingress load balancer
 # pre-DNS smoke: curl -sI --resolve chat.<zone>:443:<lb-ip> https://chat.<zone>/
 ```
 
-**Most of this matrix is now automated** — `node testenv.mjs test` runs the
-assertion suite (`perf/aks/__tests__/infra.test.ts`) and then
-the Tier-3 perf comparison, and prints one verdict. Add `INFRA_CHAOS=1` for
+**Most of this matrix is automated** — `pnpm test:infra` runs the
+assertion suite (`perf/aks/__tests__/infra.test.ts`). Add `INFRA_CHAOS=1` for
 the destructive rows. What remains manual is the browser: two tabs, a live
 cross-tab update, and a reconnect through a rolling restart.
 
@@ -469,7 +386,7 @@ The matrix — every test runs from OUTSIDE the cluster:
 Rows 1 and 3–8 and 11–13 are the automated suite; rows 2 and 9 are the
 browser ones that stay manual.
 
-Teardown: `az network dns record-set a delete ... -n chat -y` and
+Teardown: the DNS record and
 `helm uninstall chat -n sigx-chat` (the room-history PVC survives until
 the namespace goes).
 
@@ -479,12 +396,9 @@ The one assertion that needs two images: `migrateState` runs only on a
 record the PREVIOUS one wrote, and a v1 record is simply what an older
 chat image writes — no fixture, no test-only endpoint.
 
-```sh
-node perf/aks/deploy/testenv.mjs migrate-check [<old-tag>]
-```
-
-Writes a room against the old image, rolls the release forward to HEAD,
-then asserts the room reads its full history back and `Room#version()`
+Write a room against the old image, `helm upgrade` the release to the new
+one, then run `pnpm test:infra -t migrateState` with
+`INFRA_MIGRATED_ROOM=<that room>`. It asserts the room reads its full history back and `Room#version()`
 answers `2`. Pass: green, with `INFRA_MIGRATED_ROOM` named in the output.
 
 Worth watching while it rolls, because these are the numbers no unit test
@@ -498,14 +412,13 @@ activation, and a read-only room that does persist its migration.
 ### (n) Rebalance and load-aware placement under scale-out
 
 Scenario (d) with the knobs on. Both are off by default and both change the
-steady-state spread, so `testenv.mjs` folds them into `INFRA_SHAPE` and the
-perf comparison refuses to cross them — deliberate, not an obstacle.
+steady-state spread, so never compare perf numbers across them.
 
 ```sh
 helm upgrade chat perf/app/deploy/chart -n sigx-chat --reset-then-reuse-values \
   --set env.rebalance=1 --set env.rebalanceIntervalMs=30000 \
   --set env.rebalanceMinIdleMs=15000
-INFRA_CHAOS=1 node perf/aks/deploy/testenv.mjs test -t rebalance
+INFRA_CHAOS=1 INFRA_REBALANCE=1 pnpm test:infra -t rebalance
 ```
 
 Pass: `counters.rebalanceMigrations` climbs, the joined hosts end up
@@ -524,7 +437,8 @@ per-peer probe traffic costs at this fleet size.
 ```sh
 helm upgrade chat perf/app/deploy/chart -n sigx-chat --reset-then-reuse-values \
   --set env.maxActivations=200 --set env.sweepIntervalMs=15000
-node perf/aks/deploy/testenv.mjs test -t maxActivations
+INFRA_MAX_ACTIVATIONS=200 INFRA_SWEEP_INTERVAL_MS=15000 \
+  pnpm test:infra -t maxActivations
 ```
 
 Pass: total activations settle at ≤ cap × hosts, `activations.byReason.
@@ -886,18 +800,10 @@ pods never touch Leases.
 
 ## 5. Teardown between sessions
 
-`node testenv.mjs down` does all of the below (releases, DNS record, load
-VM resource group, node pool). The manual equivalents:
-
 ```sh
 helm uninstall $RELEASE -n $NS      # the Redis PVC (actor state) survives
-# The pool autoscaler (min 0) reclaims empty nodes in ~10 min; to force:
-az aks nodepool scale -g $RG --cluster-name $CLUSTER \
-  --name sigxactors --node-count 0 \
-  || echo "disable the autoscaler first: az aks nodepool update --disable-cluster-autoscaler"
-# Full cleanup (kills the PVC and the pool):
-# kubectl delete namespace $NS
-# az aks nodepool delete -g $RG --cluster-name $CLUSTER --name sigxactors
+# Full cleanup (kills the PVC): kubectl delete namespace $NS
+# Scale the node pool to 0 as well, or it bills idle.
 ```
 
 ### (t) The workflow engine under scale-out (#297 — the #85 workload)
@@ -1093,7 +999,7 @@ node perf/aks/deploy/testenv.mjs ws-up replicaCount=5 \
   resources.requests.cpu=1300m resources.limits.cpu=1800m
 ```
 
-From the Actions tab the same three are `Cluster test` dispatches — verb
+When this was recorded, the same three from the Actions tab were `Cluster test` dispatches — verb
 `up` then `ws-up`/`wf-load` with the arm's values in `args`, and the estate
 override in the `env` input, one `KEY=VALUE` per line:
 

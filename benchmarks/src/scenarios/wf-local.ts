@@ -85,7 +85,7 @@ export function positiveNumber(name: string, raw: string | undefined, fallback: 
 }
 
 /** Every host knob that changes the curve without changing the image —
- *  the same list `testenv.mjs` puts in the Tier-3 `wf` shape. */
+ *  the same list the recorded Tier-3 `wf` shapes carry. */
 const HOST_KNOBS = ['FETCH_CONNECTIONS', 'TRANSPORT', 'REMINDERS'];
 
 /**

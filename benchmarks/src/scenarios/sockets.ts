@@ -1,10 +1,9 @@
 /**
  * Tier 3 — WebSocket connection scale (#172/#184).
  *
- * A different axis from `infra/*`, and the difference is not cosmetic.
- * `infra/*` measures ops/s over the PUBLIC endpoint from a same-region VM:
- * TLS, an ingress, an edge hash. These measure CONNECTIONS HELD and
- * MESSAGES DELIVERED, driven from Jobs INSIDE the cluster straight at the
+ * A different axis from the `infra/*` figures in `BASELINES.md` (ops/s over
+ * a PUBLIC endpoint; retired with the environment they ran on). These
+ * measure CONNECTIONS HELD and MESSAGES DELIVERED, driven from Jobs INSIDE the cluster straight at the
  * Service. No ingress, no TLS, no load VM — because the question is what
  * the runtime can hold and push, not what the edge can carry. **The two
  * are not comparable and must never be quoted as one tier.**
@@ -13,15 +12,14 @@
  *
  *   BENCH_WS=1 INFRA_WS_CONTEXT=… INFRA_WS_IMAGE=… pnpm bench:ws
  *
- * `testenv.mjs ws-bench` assembles that env from the live release, which is
- * also where `INFRA_SHAPE` comes from — and the shape here has to describe
- * the ACTORS release including its socket caps, or a run under a different
- * `SOCKET_MAX_SUBSCRIPTIONS` compares as if it were the same deployment.
+ * Any cluster running `perf/aks/deploy/chart` will do. Set `INFRA_SHAPE` by
+ * hand to describe the ACTORS release, socket caps included, or a run under
+ * a different `SOCKET_MAX_SUBSCRIPTIONS` compares as if it were the same
+ * deployment.
  *
  * **Give it `--runs=1`.** The harness discards a warmup run before the
- * measured ones, so `--runs=3` is four full ladders on a paid cluster. The
- * same is already true of `infra/*`; it matters more here because a rung
- * holds tens of thousands of sockets for its whole duration.
+ * measured ones, so `--runs=3` is four full ladders on a paid cluster, and
+ * a rung holds tens of thousands of sockets for its whole duration.
  *
  * No metric is `exact`, and none can be — the same contract the rest of
  * Tier 3 lives under. Connection counts look deterministic and are not: a
@@ -43,16 +41,14 @@ const WORKLOAD = process.env.INFRA_WS_WORKLOAD ?? 'sigx-actors-test';
 const CHART = fileURLToPath(new URL('../../../perf/aks/deploy/chart', import.meta.url));
 
 /**
- * Gated on the image as well as the cluster: without a tag the Job renders
- * against whatever `gitSha()` says, which after any merge is an image that
- * does not exist in the registry — an ImagePullBackOff that looks exactly
- * like a cluster problem.
+ * Gated on the image as well as the cluster: without the tag the hosts run,
+ * the Job is an ImagePullBackOff that looks exactly like a cluster problem.
  */
 export const WS_ENABLED =
     process.env.BENCH_WS === '1' && CONTEXT !== '' && IMAGE !== '' && IMAGE_TAG !== '';
 
 export function wsHint(): string | null {
-    if (process.env.BENCH_WS !== '1') return 'set BENCH_WS=1 (and see `testenv.mjs ws-bench`)';
+    if (process.env.BENCH_WS !== '1') return 'set BENCH_WS=1';
     const missing = [
         CONTEXT === '' ? 'INFRA_WS_CONTEXT' : null,
         IMAGE === '' ? 'INFRA_WS_IMAGE' : null,
@@ -124,9 +120,8 @@ async function drive(values: Record<string, unknown>): Promise<RunResult> {
 }
 
 /**
- * Per-rung metrics. `error_rate` carries the 1% noise floor for the same
- * reason it does in `infra/*`: a broken run answers faster than a working
- * one, so without a floor a failure reads as an improvement.
+ * Per-rung metrics. `error_rate` carries the 1% noise floor because
+ * a broken run answers faster than a working one, so without a floor a failure reads as an improvement.
  */
 function rowMetrics(row: Row, prefix = ''): Metric[] {
     const at = prefix || `n=${row.n}/`;

@@ -216,7 +216,7 @@ export async function runWorkflowMode(io: WorkflowModeIo): Promise<never> {
     }
     // Always 0 once the rows are out. A start that 504s under overload
     // and a run left stuck are MEASUREMENTS — the row carries them and
-    // `testenv.mjs wf-load` exits 1 on `stuck` — whereas a non-zero exit
+    // `stuck_ratio` gates on them — whereas a non-zero exit
     // here marks the k8s Job failed and the whole run PARTIAL, which is
     // what a generator pod DYING means, and is how an overloaded rung came
     // to be refused as a harness fault rather than reported as a ceiling.

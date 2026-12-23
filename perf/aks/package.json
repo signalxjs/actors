@@ -2,7 +2,7 @@
     "name": "sigx-perf-aks",
     "private": true,
     "type": "module",
-    "description": "Tier-3 performance harness: the AKS estate driver, its Helm chart, and an in-cluster load generator. Not an example",
+    "description": "Kubernetes performance harness: the Helm chart, the load generators and the local rigs. Not an example",
     "scripts": {
         "start": "node --conditions=production server.mjs",
         "start:dev": "node server.mjs",

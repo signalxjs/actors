@@ -1,13 +1,19 @@
-# perf/aks — the AKS scale-out harness
+# perf/aks — the Kubernetes scale-out harness
+
+> **The Azure (AKS) test environment was retired in December 2026**, with its
+> driver (`testenv.mjs`), its `Cluster test` workflow and the `infra/*`
+> benchmarks. What is left needs no Azure: the local rigs below, the chart
+> (checked against a kind cluster in CI), and the `sockets/*` and
+> `workflow/*` benchmarks against any cluster that runs the chart. The
+> directory keeps its name because `benchmarks/BASELINES.md` refers to it.
 
 A production-shaped `@sigx/actors` deployment: N identical host pods on
 Kubernetes, cluster state in Redis, one container image that runs the host
 (`server.mjs`), the closed-loop HTTP load generator (`loadgen.mjs` — which
 also carries the open-loop **workflow-engine** workload, `MODE=workflow`)
 and the WebSocket connection-scale generator (`ws-loadgen.mjs`).
-This is the app half of the AKS scale-out/perf test; the Helm chart lives
-in [`deploy/chart/`](deploy/chart/) and the Azure setup plus the full
-scenario runbook in [`deploy/RUNBOOK.md`](deploy/RUNBOOK.md).
+The Helm chart lives in [`deploy/chart/`](deploy/chart/) and the cluster
+setup plus the full scenario runbook in [`deploy/RUNBOOK.md`](deploy/RUNBOOK.md).
 
 > **This is a rig, not an example.** It exists to be measured and to be
 > broken on purpose, so it optimises for knobs and instrumentation rather
@@ -223,8 +229,8 @@ stdout carries only the JSON summaries, so
 
 ```sh
 TAG=$(git rev-parse --short HEAD)
-az acr build --registry <acr> --image sigx-actors-test:$TAG \
-  --platform linux/amd64 --file perf/aks/Dockerfile .
+docker build --platform linux/amd64 -t <registry>/sigx-actors-test:$TAG \
+  --file perf/aks/Dockerfile .
 ```
 
 Multi-stage: `pnpm install` + `pnpm build` + `pnpm deploy --prod` produce a

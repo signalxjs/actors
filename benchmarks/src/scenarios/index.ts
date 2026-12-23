@@ -1,7 +1,6 @@
 import { clusterScenarios } from './cluster.ts';
 import { computeScenarios } from './compute.ts';
 import { tier2Scenarios } from './cluster2.ts';
-import { TIER3_ENABLED, tier3Hint as tier3Reason, tier3Scenarios } from './infra.ts';
 import { dispatchScenarios } from './dispatch.ts';
 import { engineScenarios } from './engine.ts';
 import { frameScenarios } from './frames.ts';
@@ -87,13 +86,11 @@ export const ALL_SCENARIOS: Scenario[] = [
     ...(WF_LOCAL_ENABLED ? wfLocalScenarios : []),
     // Tier 3 measures a DEPLOYMENT, not this process — a different kind of
     // number again, so it comes last and never reads as another rung.
-    ...(TIER3_ENABLED ? tier3Scenarios : []),
-    // And `sockets/*` is a different axis again WITHIN Tier 3: connections
-    // held and messages delivered, driven from inside the cluster with no
-    // ingress in the path. Never read as another rung of `infra/*`.
+    // `sockets/*`: connections held and messages delivered, driven from
+    // inside the cluster with no ingress in the path.
     ...(WS_ENABLED ? socketScenarios : []),
-    // And `workflow/*` a third: an ENGINE on the cluster — runs per second,
-    // wake lag, joins — driven from inside like `sockets/*` (#297).
+    // `workflow/*`: an ENGINE on the cluster — runs per second, wake lag,
+    // joins — driven from inside like `sockets/*` (#297).
     ...(WF_ENABLED ? workflowScenarios : [])
 ];
 
@@ -120,18 +117,6 @@ export function tier2Hint(filters: readonly string[]): string | null {
     );
 }
 
-/**
- * The same courtesy for Tier 3, which is harder to diagnose: it is gated on
- * FIVE variables rather than one, so "no scenarios match" hides which of
- * them is missing.
- *
- * Matched against the real scenario NAMES, exactly as the Tier-2 hint is —
- * `tier3Scenarios` is always populated, only its inclusion in
- * `ALL_SCENARIOS` is gated, so the same test works. (Testing the filter
- * against the literal `'infra/'` instead gets it backwards: `'infra/'
- * .includes(f)` is true for any short prefix like `'i'`.)
- */
-const TIER3_NAMES = tier3Scenarios.map((s) => s.name);
 const WS_NAMES = socketScenarios.map((s) => s.name);
 const WF_NAMES = workflowScenarios.map((s) => s.name);
 const WF_LOCAL_NAMES = wfLocalScenarios.map((s) => s.name);
@@ -146,17 +131,9 @@ export function threadsHint(filters: readonly string[]): string | null {
     );
 }
 
-export function tier3Hint(filters: readonly string[]): string | null {
-    if (TIER3_ENABLED || filters.length === 0) return null;
-    if (!filters.some((f) => TIER3_NAMES.some((name) => name.includes(f)))) return null;
-    return tier3Reason();
-}
-
 /**
- * The same courtesy for `sockets/*`, which is gated on its own four
- * variables and — unlike `infra/*` — needs an IMAGE TAG as well as a
- * cluster: without one the Job renders against whatever `gitSha()` says,
- * which after any merge is an image the registry does not have.
+ * The same courtesy for `sockets/*`, which is gated on four variables: a
+ * cluster, and the IMAGE and TAG its hosts run.
  */
 export function wsHint(filters: readonly string[]): string | null {
     if (WS_ENABLED || filters.length === 0) return null;

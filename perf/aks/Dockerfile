@@ -1,7 +1,7 @@
 # Build context is the REPO ROOT (workspace deps need the whole tree):
 #
-#   az acr build --registry <acr> --image sigx-actors-test:<git-sha> \
-#     --platform linux/amd64 --file perf/aks/Dockerfile .
+#   docker build --platform linux/amd64 -t <registry>/sigx-actors-test:<git-sha> \
+#     --file perf/aks/Dockerfile .
 #
 # The runtime needs Node >= 22.18: the entries import .ts modules via
 # built-in type stripping. node:22-bookworm-slim satisfies that today —
