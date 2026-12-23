@@ -21,13 +21,13 @@
         "@sigx/serialize": "catalog:",
         "@sigx/server": "catalog:",
         "@sigx/server-renderer": "catalog:",
-        "ioredis": "^5.4.1",
+        "ioredis": "^5.11.1",
         "sigx": "catalog:",
-        "undici": "^7.29.1"
+        "undici": "^7.30.5"
     },
     "devDependencies": {
         "@sigx/vite": "catalog:",
-        "typescript": "^7.0.2",
-        "vite": "^8.3.0"
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
     }
 }

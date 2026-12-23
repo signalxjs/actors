@@ -152,7 +152,7 @@ populated rather than a screen of zeroes.
 pnpm install
 pnpm build       # build the package (dev + prod dists + d.ts)
 pnpm test        # vitest (unit + wire integration + type contracts)
-pnpm typecheck   # tsgo
+pnpm typecheck   # tsc
 pnpm lint        # oxlint
 pnpm size        # size-limit bundle gates
 ```
