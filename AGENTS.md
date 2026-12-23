@@ -223,7 +223,8 @@ ref against the head ref in **interleaved, counterbalanced rounds** on one
 hosted runner (#98, ported from core#639): even rounds base-first, odd
 rounds head-first, so machine drift cancels in the paired deltas instead of
 accruing to whichever side ran second — sequentially, that order was worth a
-measured ~+2% to the head. The PR comment is a *verdict* per row, not a bare
+measured ~+2% to the head. The two builds also swap directories every second
+round, because where a build lives changes its speed (#527). The PR comment is a *verdict* per row, not a bare
 delta. `pnpm bench:compare`'s local baseline stays per-machine and gitignored
 for the same reason it always was. To judge any two refs without
 opening a PR: `gh workflow run bench.yml -f base=<ref> -f head=<ref>
