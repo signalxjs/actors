@@ -5,6 +5,10 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # The merge queue builds each queued group on a temporary ref and waits for
+  # the required checks to report there. Without this trigger, queued PRs wait
+  # forever for checks that never start.
+  merge_group:
 
 # Read-only, explicitly. Without a block a workflow inherits the org default,
 # which can be write-all — and this one checks out and executes untrusted PR
@@ -234,6 +238,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   coverage:
+    # Informational; the PR run has already reported it.
+    if: github.event_name != 'merge_group'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
