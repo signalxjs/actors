@@ -104,8 +104,10 @@ export interface WorkerHandler<Env> {
      *
      * For a Worker that serves routes BESIDE the actor mount and makes
      * ambient `actor(def, key)` hops from them (#457): on a cold isolate
-     * whose first request is such a route, no host is running yet, so
-     * `await handler.boot(env)` before the route runs.
+     * whose first request is such a route, no host is running yet. Run the
+     * route in this host's scope, `runWithHost(await handler.boot(env), …)`
+     * from `@sigx/actors/host`: after `boot()` alone, the hop resolves
+     * through whichever host in the isolate started last (#456).
      */
     boot(env: Env): Promise<Host>;
 }
