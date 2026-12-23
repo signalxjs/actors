@@ -1,6 +1,6 @@
 /**
  * Types for `shape.mjs`. Hand-written for the same reason `spawn.d.mts`
- * is: the module is plain ESM because `testenv.mjs` runs it with no build
+ * is: the module is plain ESM so scripts run it with no build
  * step, while `benchmarks/src` is typechecked.
  */
 

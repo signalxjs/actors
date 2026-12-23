@@ -3,7 +3,7 @@
 image:
   # REQUIRED at install: --set image.repository=<registry>/sigx-actors-test.
   # No default on purpose — this chart is public, and a registry hostname
-  # is deployment identity. `testenv.mjs` derives it from $ACR.
+  # is deployment identity.
   repository: ""
   # REQUIRED at install: --set image.tag=<git-short-sha>. Immutable tags
   # only — the chart never deploys :latest.

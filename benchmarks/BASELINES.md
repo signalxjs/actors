@@ -20,6 +20,17 @@ the machine.
 
 ### Tier 3 — a real deployment (`infra/*`)
 
+> **Historical since December 2026.** Every Tier-3 figure in this file
+> (`infra/*`, and the `sockets/*` and `workflow/*` runs on a cluster) was
+> measured on an Azure (AKS) environment that has been retired, along with
+> its driver `testenv.mjs`, `edge-ladder.mjs`, `cluster-test.yml` and the
+> `infra/*` scenarios. The commands below and in the dated sections say how
+> a number was taken; they cannot be re-run, and a dated section's "re-run"
+> or "completes this section" is no longer open work. `pnpm bench:ws` and
+> `pnpm bench:wf` still run on any other cluster with the chart installed,
+> but that is a new baseline, not a comparison with these. Tier 1, Tier 2
+> and `wf-local/*` need no cluster and are unaffected.
+
 Measured against a deployed cluster over its public endpoint: TLS, an
 ingress, a placement policy, an edge hash, a directory in Redis. **Not
 comparable to Tier 1 or Tier 2 numbers** — a Tier 1 dispatch figure counts

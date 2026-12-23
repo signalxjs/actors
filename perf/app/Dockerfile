@@ -1,7 +1,7 @@
 # Build context is the REPO ROOT (workspace deps need the whole tree):
 #
-#   az acr build --registry <acr> --image sigx-chat:<git-sha> \
-#     --platform linux/amd64 --file perf/app/Dockerfile .
+#   docker build --platform linux/amd64 -t <registry>/sigx-chat:<git-sha> \
+#     --file perf/app/Dockerfile .
 #
 # Node >= 22.18 for built-in type stripping (the runtime entries import .ts
 # app modules through the emitted server bundle's externals).

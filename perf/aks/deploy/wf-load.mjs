@@ -1,11 +1,8 @@
 /**
  * Running one workflow-engine load Job, as a function (#297) — the twin
- * of `ws-load.mjs`, for the same reason it exists: `testenv.mjs wf-load`
- * and `benchmarks/src/scenarios/workflow.ts` need the SAME orchestration,
- * or a hand-run number and a recorded one describe different runs.
- *
- * Deliberately standalone: its own `kubectl`/`helm` invocations from
- * `spawnable`, nothing imported from `testenv.mjs`.
+ * of `ws-load.mjs`, called by `benchmarks/src/scenarios/workflow.ts`. It
+ * needs `kubectl` and `helm` on PATH and any cluster running the chart next
+ * to it.
  *
  * ## What this has to get right
  *

@@ -1,8 +1,8 @@
 /**
  * Make `execFileSync`/`spawn` able to reach a `.cmd` shim on Windows.
  *
- * The Azure CLI ships as `az.cmd` there, and pnpm as `pnpm.CMD`. Both of
- * this repo's Tier-3 entry points spawn them WITHOUT a shell — deliberately,
+ * Many CLIs ship as one there (`pnpm.CMD`; `az.cmd` is the example below).
+ * The load runners spawn `kubectl` and `helm` WITHOUT a shell — deliberately,
  * because a shell would re-parse arguments like a jsonpath expression or a
  * helm `--set` value — and that is exactly the combination Node refuses:
  *

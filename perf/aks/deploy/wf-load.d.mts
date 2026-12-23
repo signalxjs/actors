@@ -1,5 +1,5 @@
 /**
- * Types for `wf-load.mjs` — plain JS because `testenv.mjs` imports it with
+ * Types for `wf-load.mjs` — plain JS because it runs with
  * no build step; declared here so `benchmarks/src/scenarios/workflow.ts`
  * (which IS typechecked) sees a shape and not `any`. The same arrangement
  * as `ws-load.d.mts`, for the same reason: the metric mapping is the part

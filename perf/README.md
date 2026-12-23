@@ -1,7 +1,7 @@
 # perf — the performance and deployment rig
 
 **Nothing in here is an example.** It is the harness the repo measures
-itself with: a real cloud deployment, driven by a real load generator, so
+itself with: a real multi-host deployment, driven by a real load generator, so
 that claims about throughput, locality and failover are backed by something
 other than a diagram.
 
@@ -12,27 +12,25 @@ broken on purpose.
 
 | | |
 |---|---|
-| [`aks/`](aks/) | The AKS estate: `deploy/testenv.mjs` (one command per verb — up / status / test / baseline / bench / load / ws-up / ws-load / ws-bench / wf-load / wf-bench / migrate-check / down), the Helm chart, the runbook, an in-cluster load generator, and the env-gated deployment suite |
+| [`aks/`](aks/) | The Kubernetes rig: the Helm chart, the runbook, the load generators, the workflow engine, the local rigs (`wf-fleet.mjs`, `ws-dev.mjs`, `wf-dev.mjs`) and the env-gated deployment suite |
+| [`app/`](app/) | The app the recorded `infra/*` numbers were measured on, with its own chart |
 
 ## Where the numbers go
 
-The scenarios themselves live in `benchmarks/src/scenarios/infra.ts` — the
-**Tier 3** tier, gated behind `BENCH_INFRA=1` plus the estate env vars and
-skipped otherwise. `benchmarks/BASELINES.md` records what was measured, and
-its tier legend exists so a modelled figure is never quoted as a measured
-one.
+`benchmarks/BASELINES.md` records what was measured, and its tier legend
+exists so a modelled figure is never quoted as a measured one. The **Tier 3**
+figures come from an Azure (AKS) environment that was retired in December
+2026: they are history, not something this tree can reproduce. The
+`sockets/*` and `workflow/*` scenarios still run against any cluster with the
+chart installed (`pnpm bench:ws`, `pnpm bench:wf`), and `pnpm bench:wf-local`
+needs only a local Redis.
 
 Two rules the rig is built around, both learned the hard way:
 
-- **A shared runner cannot judge a timing.** Tier 3 is not run in CI on
-  every PR for that reason; it is run deliberately, from a same-region VM,
-  against a deployment that exists for the length of the session.
-- **The estate is not public even though this code is.** Identity values
-  (resource group, cluster, registry, region, DNS zone, load-VM names) have
-  no defaults anywhere in this tree. A verb fails fast naming exactly what
-  it is missing; in CI the values come from Actions secrets. `perf/aks`'s
-  `__tests__/testenv-config.test.ts` runs on every `pnpm test` to keep it
-  that way.
+- **A shared runner cannot judge a timing.** Tier 3 is not run in CI for that
+  reason.
+- **The code is public, a deployment is not.** Registry, hostname and cluster
+  names have no defaults anywhere in this tree.
 - **Two charts, one set of lessons.** `aks/deploy/chart` and
   `app/deploy/chart` were hand-copied from one another and drift (#59).
   `aks/__tests__/chart-equivalence.test.ts` renders both with `helm
@@ -42,10 +40,3 @@ Two rules the rig is built around, both learned the hard way:
   wherever `helm` is on PATH — the CI matrix has one, and
   `.github/workflows/charts.yml` runs it ahead of the cluster on a chart
   change — and skips, saying why, where there is none.
-
-## Cost
-
-`testenv.mjs up` creates billable Azure resources — a node pool, two
-container images, a load VM and a DNS record. `down` removes all of it.
-`status` flags the load VM explicitly, because an idle VM is the thing
-everyone forgets.

@@ -7,17 +7,11 @@
  * the selector picks precisely the nodes whose taint it cannot tolerate and
  * stays Pending forever.
  *
- * That is not hypothetical — it is #427. `testenv.mjs` had this function
- * and used it for the helm releases (#407), while `wf-load.mjs` and
- * `ws-load.mjs`, which are deliberately standalone of `testenv.mjs`, each
- * passed the selector alone. So the generator Job could never be scheduled
- * on a second estate, and every load dispatch against one waited out its
- * whole timeout on a pod that would never start. The host-per-core recipe
- * in RUNBOOK (u) had therefore never run.
- *
- * It lives here, imported by all three, so they cannot drift apart again.
- * Pure and dependency-free, which is what lets the standalone verbs take it
- * without taking `testenv.mjs`'s module-scope config and side effects.
+ * That is not hypothetical — it is #427: `wf-load.mjs` and `ws-load.mjs`
+ * each passed the selector alone, so the generator Job could never be
+ * scheduled on a tainted pool, and every load run against one waited out its
+ * whole timeout on a pod that would never start. The flags live here,
+ * imported by both, so they cannot drift apart again.
  *
  * The toleration is written WHOLE, and that is not verbosity: helm merges
  * maps but REPLACES list elements, so `--set tolerations[0].value=x` alone

@@ -1,6 +1,6 @@
 /**
  * Types for `ws-load.mjs`, which is plain JS because it is deployment
- * tooling that `testenv.mjs` imports — the same arrangement, and the same
+ * tooling that runs with no build step — the same arrangement, and the same
  * reason, as `perf/app/deploy/post-fn.d.mts`.
  *
  * `benchmarks/src` IS typechecked, so the scenario importing this needs
@@ -101,33 +101,6 @@ export interface WsLoadResult {
     tcpHosts: number;
     partial: boolean;
 }
-
-/**
- * The verdict of {@link transportGate}: `valid: false` voids the run;
- * `valid: true` carries a warning the run should print but not fail on.
- */
-export interface TransportVerdict {
-    valid: boolean;
-    message: string;
-}
-
-/**
- * The TCP gate (#223): on a shape whose knobs say `TRANSPORT=tcp`, a run
- * is void (`valid: false`) when `fleet.tcpHosts` is short of `fleet.hosts`
- * — the chain is not installed everywhere, which the per-run delta cannot
- * see once a link's fallback is cached from before the `before` snapshot —
- * or when `delta['cluster/transportFallbacks']` is non-zero. A MISSING
- * count on a fully installed fleet is reported as unchecked (`valid: true`,
- * with a message naming the cause: a stats fan-out missed a host when
- * `watchesTrustworthy` is false, otherwise the hosts do not report the
- * field) rather than silently passed. `null` when the run stands: not a
- * tcp shape, or a tcp run with the chain on every host and zero fallbacks.
- */
-export function transportGate(
-    shape: string | undefined,
-    delta: Record<string, number | undefined>,
-    fleet: Pick<WsLoadResult, 'hosts' | 'tcpHosts' | 'watchesTrustworthy'>
-): TransportVerdict | null;
 
 export interface WsLoadOptions {
     context: string;

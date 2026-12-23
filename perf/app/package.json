@@ -2,7 +2,7 @@
     "name": "sigx-perf-app",
     "private": true,
     "type": "module",
-    "description": "The Tier-3 system under test: the app the AKS harness deploys and measures. Pinned - see perf/README.md",
+    "description": "The Tier-3 system under test: the app the recorded infra/* numbers were measured on. Pinned - see perf/README.md",
     "files": [
         "dist",
         "server.mjs"

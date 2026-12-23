@@ -651,21 +651,21 @@ To run an example/app: `pnpm --filter <package-name> dev`.
   N identical host pods (env-driven `server.mjs`, `cluster()` with
   `redisCluster` or `k8sMembership` per values toggle, `redisStorage`
   CAS persistence, and `TRANSPORT=http|tcp` for the host-to-host link —
-  #203, part of `INFRA_SHAPE` because TCP has no fetch pool to size), an in-cluster closed-loop load generator, a Helm
-  chart, and `deploy/testenv.mjs` — the whole Azure environment as one
-  command per verb (up / status / test / baseline / bench / load /
-  ws-up / ws-load / ws-bench / migrate-check / down). The WebSocket half (#172) is
+  #203, part of `INFRA_SHAPE` because TCP has no fetch pool to size), an in-cluster closed-loop load generator and a Helm
+  chart. The Azure (AKS) environment it was measured on, with its driver,
+  its workflow and the `infra/*` scenarios, was retired in December 2026;
+  the figures from it in `BASELINES.md` are history. The rest runs on any
+  cluster or locally. The WebSocket half (#172) is
   its own axis and measures different nouns: `ENABLE_SOCKET` mounts
   `attachActorSocket` plus a `socketStats()` ops section on the host,
   `Fanout` is the actor a subscriber watches, and `ws-loadgen.mjs`
   reports CONNECTIONS HELD and MESSAGES DELIVERED rather than ops/s
-  (`ws-dev.mjs` runs the same path single-host with no Redis). `ws-load`
-  is the hand-run; `ws-bench` is the RECORDED one — it computes the
-  actors release's own `INFRA_SHAPE` (socket caps included, so a run under
-  a different `SOCKET_MAX_SUBSCRIPTIONS` is refused rather than compared)
-  and hands off to the `sockets/*` scenarios in
-  `benchmarks/src/scenarios/sockets.ts` (#184). The orchestration itself
-  lives in `deploy/ws-load.mjs` so both callers share it.
+  (`ws-dev.mjs` runs the same path single-host with no Redis). `pnpm
+  bench:ws` records it: the `sockets/*` scenarios in
+  `benchmarks/src/scenarios/sockets.ts` (#184) over `deploy/ws-load.mjs`,
+  with `INFRA_SHAPE` set by the operator (socket caps included, so a run
+  under a different `SOCKET_MAX_SUBSCRIPTIONS` is refused rather than
+  compared).
   The third axis (#297, answering #85) is a **workflow engine** in
   `src/workflow/`: one event-driven `WorkflowRun` actor per run (no
   `tasks:` — a task ledger would double the reminder-shard traffic the
@@ -677,8 +677,8 @@ To run an example/app: `pnpm --filter <package-name> dev`.
   singleton `WorkflowStats` aggregator. `MODE=workflow` in `loadgen.mjs`
   starts runs OPEN-LOOP at a rate and tracks them by draining the
   aggregator, never by polling runs (a poll re-activates a run that
-  deliberately deactivated). `wf-load`/`wf-bench` mirror `ws-load`/
-  `ws-bench` over `deploy/wf-load.mjs`; the shape is prefixed `wf` and
+  deliberately deactivated). `pnpm bench:wf` mirrors `bench:ws` over
+  `deploy/wf-load.mjs`; the shape is prefixed `wf` and
   carries every `WF_*` host knob. `wf-dev.mjs` runs it single-host with no
   Redis. Reminder firing is AT-MOST-ONCE and arming one can lose its CAS,
   so the engine counts `wakesLost` and `reminderSetFailures` rather than
@@ -691,15 +691,10 @@ To run an example/app: `pnpm --filter <package-name> dev`.
   THREE reads that differ in one thing each: `current()` identity-blind and
   undeclared, `shared()` the same body declared, `mine()` genuinely
   identity-dependent. Anonymous and signed-in fan-out are
-  different measurements and are never averaged. Identity (RG, cluster, ACR, region, DNS, load-VM
-  names) is REQUIRED env with no defaults — the code is public, the
-  estate is not; in CI the values come from Actions secrets (see
-  `deploy/RUNBOOK.md` §1c). `test` runs `__tests__/infra.test.ts`
-  (env-gated on `INFRA_URL`, chaos behind `INFRA_CHAOS=1`) and then the
-  Tier-3 bench compare; the Tier-3 scenarios live in
-  `benchmarks/src/scenarios/infra.ts` (`BENCH_INFRA=1`, `pnpm
-  bench:infra`) and drive load from a same-region VM via
-  `deploy/edge-ladder.mjs`. The charts (this one and
+  different measurements and are never averaged. Registry, hostname and
+  cluster names have no defaults — the code is public, a deployment is
+  not. `__tests__/infra.test.ts` is plain HTTP against any deployment of
+  `perf/app` (env-gated on `INFRA_URL`, chaos behind `INFRA_CHAOS=1`). The charts (this one and
   `perf/app/deploy/`) are validated by `.github/workflows/charts.yml`
   against a kind cluster with the ingress-nginx admission webhook — the
   check `helm lint` cannot be. `__tests__/chart-equivalence.test.ts`
@@ -711,13 +706,12 @@ To run an example/app: `pnpm --filter <package-name> dev`.
   runs it first, before the cluster) and skips with the reason as its
   skip note otherwise. Not published.
 - `perf/app` → `sigx-perf-app` — the Tier-3 SYSTEM UNDER TEST: the app the
-  harness deploys and measures. It was `examples/chat` until the two were
+  recorded `infra/*` numbers were measured on. It was `examples/chat` until the two were
   split, which is why it carries a dual listener, a Helm chart, a
   Dockerfile, `Digest`/`DigestActor`/`Stall` load fixtures the UI never
   touches, and ~20 env knobs (`PLACEMENT`, `REBALANCE*`, `MAX_ACTIVATIONS`,
-  `SWEEP_INTERVAL_MS`, `DIGEST_*`, `MIGRATE_PERSIST`) that `INFRA_SHAPE` is
-  computed from — `testenv.mjs` reads them back off the live Deployment so a
-  comparison across shapes is refused rather than quietly wrong.
+  `SWEEP_INTERVAL_MS`, `DIGEST_*`, `MIGRATE_PERSIST`) that make up
+  the shape in the recorded baselines.
   **It is pinned.** Changing an actor body, a knob default or the chart
   invalidates the recorded baselines in `benchmarks/BASELINES.md`; that is a
   deliberate act with numbers attached, not a tidy-up. Do not "improve" it

@@ -75,12 +75,9 @@ const need = (name) => {
  *
  * `activation-count` is here to be MEASURED, not because it is better:
  * steering new activations toward the least-loaded host directly opposes
- * the edge hash this chart configures, so the two make a real trade the
- * deployment can settle (`infra/cold-placement`) instead of an argument.
- * Anything that changes the answer must therefore be part of `INFRA_SHAPE`
- * — a perf comparison across policies is a confident wrong answer, and
- * `testenv.mjs` reads this value back off the live Deployment to make the
- * baseline machinery refuse it.
+ * the edge hash this chart configures, so the two make a real trade a
+ * deployment can settle instead of an argument. A perf comparison across
+ * policies is a confident wrong answer, so name the policy with the numbers.
  */
 const PLACEMENT = process.env.PLACEMENT ?? 'prefer-local';
 const placementPolicy = () => {

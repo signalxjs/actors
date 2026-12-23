@@ -76,8 +76,7 @@ export function captureEnv(): BenchEnv {
 }
 
 /** Fields that must match for two results to be worth comparing. */
-// The shape half of the contract lives in `shape.mjs` so `testenv.mjs` can
-// apply the SAME refusal to a hand-run `ws-load` (#224); re-exported here
+// The shape half of the contract lives in `shape.mjs`; re-exported here
 // because this module is where every in-tree comparer already looks.
 export { INFRA_SHAPE_MISMATCH } from './shape.mjs';
 

@@ -1,13 +1,10 @@
 /**
- * Types for `post-fn.mjs`. Hand-written because the module is plain ESM
- * shared by three TypeScript-checked callers (the Tier-3 scenarios, the
- * assertion suite) and one plain-JS one (`testenv.mjs`) — which is exactly
- * why it is not a `.ts` file to begin with: the VM-side and script-side
- * callers run it with no build step.
+ * Types for `post-fn.mjs`, which is plain ESM so it runs with no build step,
+ * while the suite that imports it is typechecked.
  */
 
-/** The hashed wire id for a serverFn export, read from the built registry. */
+/** The wire id for a serverFn export, read from the built registry. */
 export function serverFnId(name: string): string;
 
-/** The write half of every Tier-3 ladder: `postMessage_fn_<hash>`. */
+/** The id `infra.test.ts` posts a message through. */
 export function postMessageFnId(): string;

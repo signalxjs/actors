@@ -9,12 +9,12 @@
  * the same element and leaves `- value: x`. The chart still renders, helm
  * still succeeds, and the API server rejects the Deployment at install with
  * "operator must be Exists when `key` is empty" — so the failure surfaces
- * as a broken `up` against a node pool that has already been created and
+ * as a broken install against a node pool that has already been created and
  * billed, which is exactly where it was found.
  *
  * The assertion is on the RENDER rather than on the flag text: what matters
- * is that the toleration Kubernetes receives is complete, not how testenv
- * spells it. The flags themselves are read out of `workload-sets.mjs` —
+ * is that the toleration Kubernetes receives is complete, not how the flags
+ * spell it. The flags themselves are read out of `workload-sets.mjs` —
  * their one definition since #427 — so the test
  * cannot drift from the script by being updated alongside it.
  *
@@ -38,7 +38,7 @@ const root = fileURLToPath(new URL('../../..', import.meta.url));
 const source = readFileSync(fileURLToPath(new URL('../deploy/workload-sets.mjs', import.meta.url)), 'utf8');
 /** The verbs that render a pod onto the estate's pool, and the flag list
  *  each one hands helm — read from the scripts so the test cannot drift. */
-const verbSources = ['testenv.mjs', 'wf-load.mjs', 'ws-load.mjs'].map((f) => ({
+const verbSources = ['wf-load.mjs', 'ws-load.mjs'].map((f) => ({
     file: f,
     text: readFileSync(fileURLToPath(new URL(`../deploy/${f}`, import.meta.url)), 'utf8')
 }));
@@ -84,7 +84,7 @@ function renderedToleration(chart: string, template: string, flags: string[]): R
     );
 }
 
-describe.skipIf(!helmVersion)(`testenv node-pool flags (helm ${helmVersion})`, () => {
+describe.skipIf(!helmVersion)(`node-pool flags (helm ${helmVersion})`, () => {
     for (const [chart, template] of [
         ['perf/aks/deploy/chart', 'templates/host-deployment.yaml'],
         ['perf/app/deploy/chart', 'templates/host-deployment.yaml']

@@ -2,7 +2,7 @@
  * The engine's host-side knobs (#297). Read ONCE at module load, so a test
  * that wants a different shape sets `process.env` before importing the
  * engine — the same rule `actors.app.ts` lives under. Every one of these
- * is part of INFRA_SHAPE (`WORKFLOW_KNOBS` in `testenv.mjs`): a run under
+ * is part of INFRA_SHAPE: a run under
  * a different threshold is a different measurement.
  *
  *   WF_TIMER_THRESHOLD_MS   a delay shorter than this sleeps on a VOLATILE

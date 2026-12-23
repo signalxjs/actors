@@ -31,7 +31,6 @@ import {
     selectScenarios,
     threadsHint,
     tier2Hint,
-    tier3Hint,
     wfLocalHint,
     wsHint
 } from './scenarios/index.ts';
@@ -103,7 +102,6 @@ async function main(): Promise<void> {
     if (scenarios.length === 0) {
         const hint =
             tier2Hint(options.filters) ??
-            tier3Hint(options.filters) ??
             wsHint(options.filters) ??
             wfLocalHint(options.filters) ??
             threadsHint(options.filters);

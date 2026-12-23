@@ -110,12 +110,9 @@ SURREAL_URL=ws://127.0.0.1:8000 pnpm --filter providers-example surreal
 ### Performance & deployment rig
 
 [`perf/`](perf) is not an example — it is how the repo measures itself.
-[`perf/aks`](perf/aks) is the **Kubernetes** scale-out test: N identical
-host pods, cluster state in Redis, an in-cluster load generator, a Helm
-chart, and a one-command driver
-([`deploy/testenv.mjs`](perf/aks/deploy/testenv.mjs)) for the full
-perf/failure runbook. Deployment identity is required environment — the
-rig names nobody's infrastructure.
+[`perf/aks`](perf/aks) is the **Kubernetes** scale-out rig: N identical
+host pods, cluster state in Redis, load generators, a Helm chart, a
+perf/failure runbook, and local versions that need no cluster.
 
 ### Watching it happen
 

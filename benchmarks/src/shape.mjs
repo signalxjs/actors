@@ -2,11 +2,7 @@
  * The `INFRA_SHAPE` comparison contract, as one function.
  *
  * Plain `.mjs` (with `shape.d.mts` beside it, the `spawn.mjs` arrangement)
- * because `perf/aks/deploy/testenv.mjs` needs it at RUNTIME: the `ws-load`
- * hand-run guards against a live deployment whose shape differs from the
- * one the operator expects (#224), and a `.ts` import from that script
- * would only load on a Node new enough to strip types — while the
- * identity-validation tests spawn it on every Node in the CI matrix.
+ * so a script can import it on any Node, not only one that strips types.
  * `env.ts` imports this file, so the contract still has exactly ONE
  * implementation; `benchmarks/__tests__/shape-guard.test.ts` pins that.
  */

@@ -1,7 +1,7 @@
 /**
  * Types for `spawn.mjs`. Hand-written for the same reason `post-fn.d.mts`
- * is: the module is plain ESM because `testenv.mjs` runs it with no build
- * step, while `benchmarks/src` is typechecked.
+ * is: the module is plain ESM because `ws-load.mjs` and `wf-load.mjs` run it
+ * with no build step, while `benchmarks/src` is typechecked.
  */
 
 /**

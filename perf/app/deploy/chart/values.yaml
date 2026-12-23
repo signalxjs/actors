@@ -1,7 +1,6 @@
 image:
   # REQUIRED at install: --set image.repository=<registry>/sigx-chat. No
   # default on purpose — a registry hostname is deployment identity.
-  # `testenv.mjs` derives it from $ACR.
   repository: ""
   # REQUIRED at install: --set image.tag=<git-short-sha>. Immutable tags only.
   tag: ""
@@ -28,7 +27,6 @@ ports:
 
 ingress:
   # REQUIRED at install: --set ingress.host=<host inside your DNS zone>.
-  # `testenv.mjs` passes $CHAT_HOST.
   host: ""
   # Hash actor calls to the actor's owner at the edge (a second Ingress for
   # /_sigx/actor with upstream-hash-by on the routing token). Only useful
@@ -45,10 +43,8 @@ env:
   #
   # Every value below reproduces current behaviour when left alone. They
   # exist so a real deployment can be A/B'd against itself — and because
-  # each one MOVES the perf curve, `testenv.mjs` reads them back off the
-  # live Deployment and folds them into INFRA_SHAPE, so `bench:infra`
-  # refuses to compare a run under one setting against a baseline taken
-  # under another.
+  # each one MOVES the perf curve, never compare a run under one setting
+  # with a run under another.
 
   # prefer-local | activation-count | random.
   # prefer-local is half of the locality pair with the ingress's

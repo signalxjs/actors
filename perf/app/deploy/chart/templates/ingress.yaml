@@ -163,7 +163,7 @@ spec:
 # on a cluster; the spread assertions in `infra.test.ts` are what would
 # show it.) Do not deploy this chart against a controller whose §0 is
 # incomplete: the RUNBOOK's verify step greps the programmed nginx.conf
-# for the map, and `testenv.mjs up` refuses to release without it.
+# for the map.
 #
 # `infra.test.ts` asserts the seam three ways: one token pins to one host,
 # distinct tokens reach more than one, and untokened calls reach more than

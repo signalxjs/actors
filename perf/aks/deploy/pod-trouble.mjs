@@ -9,10 +9,9 @@
  * generator's image tag defaults to the runner's git HEAD, and merging to
  * `main` mid-session silently repointed it at a commit that had no image.
  *
- * Shared by `wf-load.mjs` and `ws-load.mjs` deliberately. Both are
- * standalone of `testenv.mjs` — which has config and side effects at module
- * scope — but this is a pure function taking `kube` as a parameter, so the
- * two cannot drift into disagreeing about what counts as stuck.
+ * Shared by `wf-load.mjs` and `ws-load.mjs`: a pure function taking `kube`
+ * as a parameter, so the two cannot drift into disagreeing about what counts
+ * as stuck.
  */
 
 /**
