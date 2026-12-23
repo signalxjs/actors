@@ -155,7 +155,7 @@ and claims nothing. Row matching and per-round deltas come from the same
 `compare()` as the local flow.
 
 The same machinery runs by hand between any two built checkouts
-(`pnpm bench:ab` / `pnpm bench:ab:report`), and on the bench VM against any
+(`pnpm bench:ab` / `pnpm bench:ab:report`), and in CI against any
 two refs without opening a PR:
 
     gh workflow run bench.yml -f base=<ref> -f head=<ref> -f rounds=7
