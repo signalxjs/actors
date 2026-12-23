@@ -55,9 +55,9 @@
         "@sigx/actors": "workspace:*",
         "@sigx/reactivity": "catalog:",
         "@sigx/vite": "catalog:",
-        "@types/node": "^26.6.1",
-        "typescript": "^7.0.2",
-        "vite": "^8.3.0"
+        "@types/node": "^26.6.12",
+        "typescript": "^7.1.2",
+        "vite": "^8.4.5"
     },
     "peerDependencies": {
         "@sigx/actors": "^0.11.0",
