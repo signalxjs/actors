@@ -152,7 +152,15 @@ async function main(): Promise<void> {
     console.log('');
     console.log(`results → ${savedTo}`);
 
-    if (options.saveBaseline) {
+    const failed = results.filter((r) => r.error);
+    if (options.saveBaseline && failed.length > 0) {
+        // A failed scenario has no metrics, so this file would replace a good
+        // reference with one that silently compares nothing (#530).
+        console.log(
+            `baseline NOT written, ${BASELINE_PATH} is unchanged. ` +
+                `Failed: ${failed.map((f) => f.name).join(', ')}`
+        );
+    } else if (options.saveBaseline) {
         saveResult(result, BASELINE_PATH);
         console.log(`baseline → ${BASELINE_PATH}`);
     } else if (options.doCompare) {
@@ -177,7 +185,6 @@ async function main(): Promise<void> {
         }
     }
 
-    const failed = results.filter((r) => r.error);
     if (failed.length > 0) {
         console.log('');
         for (const f of failed) console.log(`FAILED ${f.name}: ${f.error}`);

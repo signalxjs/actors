@@ -14,7 +14,8 @@ pnpm bench:run dispatch       # only scenarios matching "dispatch"
 pnpm bench:run --quick        # smaller working sets, 1 round — a smoke test
 pnpm bench:run --list         # every scenario and what it isolates
 
-pnpm bench:baseline           # record this machine's reference (5 rounds)
+pnpm bench:baseline           # record this machine's reference (5 rounds);
+                              # not written when a scenario failed
 pnpm bench:compare            # run again and diff against that reference
 pnpm bench:profile dispatch   # same, under --cpu-prof
 
